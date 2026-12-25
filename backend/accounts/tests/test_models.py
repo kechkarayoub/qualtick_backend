@@ -119,7 +119,7 @@ class UserModelTest(TestCase):
     def test_to_login_dict(self):
         """Test the to_login_dict method."""
         user_login_dict = self.user.to_login_dict()
-        self.assertEqual(len(user_login_dict.keys()), 20)
+        self.assertEqual(len(user_login_dict.keys()), 22)
         self.assertEqual(user_login_dict.get("current_language"),
                          self.user.current_language)
         self.assertEqual(user_login_dict.get("email"), self.user.email)
@@ -523,7 +523,7 @@ class PasswordResetTestCase(TestCase):
         """Test password reset token validation with expired token."""
         # Create an expired token (25 hours old)
         db_alias = get_db_alias()
-        old_timestamp = now().timestamp() - (25 * 3600)  # 25 hours ago
+        old_timestamp = now().timestamp() - (25 * 3600) # 25 hours ago
         token_ = default_token_generator.make_token(self.user)
         token = token_ + "_*_" + str(old_timestamp)
         uid = urlsafe_base64_encode(force_bytes(self.user.pk))

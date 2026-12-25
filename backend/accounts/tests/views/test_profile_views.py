@@ -55,13 +55,14 @@ class UpdateProfileViewTest(TestCase):
     def test_update_password(self):
         """Test updating password"""
         db_alias = get_db_alias()
+        new_password = 'Zebra!River7-Copper2026'
         # Log in first
         self.authenticate_user()
         # Prepare the data for the request
         data = {
             'action': 'update_password',
             'current_password': 'testpassword',
-            'new_password': 'newpassword',
+            'new_password': new_password,
             'current_language': 'en'
         }
         # Make a POST request to update the profile
@@ -84,12 +85,13 @@ class UpdateProfileViewTest(TestCase):
             request, username=self.user.username, password="testpassword")
         self.assertIsNone(not_authenticated_user)
         authenticated_user = authenticate(
-            request, username=self.user.username, password="newpassword")
+            request, username=self.user.username, password=new_password)
         self.assertIsNotNone(authenticated_user)
 
     def test_update_profile_with_password(self):
         """Test updating profile with password change"""
         db_alias = get_db_alias()
+        new_password = 'Zebra!River7-Copper2026'
         # Log in first
         self.authenticate_user()
         # Prepare the data for the request
@@ -104,7 +106,7 @@ class UpdateProfileViewTest(TestCase):
             'user_cin': 'CN123456',
             'user_initials_bg_color': '#00FFFF',
             'current_password': 'testpassword',
-            'new_password': 'newpassword',
+            'new_password': new_password,
             'update_password': "true",
             'image_updated': "false",
             'current_language': 'en'
@@ -128,7 +130,7 @@ class UpdateProfileViewTest(TestCase):
             request, username=self.user.username, password="testpassword")
         self.assertIsNone(not_authenticated_user)
         authenticated_user = authenticate(
-            request, username=self.user.username, password="newpassword")
+            request, username=self.user.username, password=new_password)
         self.assertIsNotNone(authenticated_user)
 
     def test_update_profile_with_invalid_data(self):

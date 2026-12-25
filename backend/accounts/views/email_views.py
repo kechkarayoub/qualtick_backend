@@ -133,19 +133,11 @@ def verify_user_email(uid, token_, resend_verification_email=False, db_alias='')
     return False, False, False, False
 
 
-def verify_email(request):
-    """
-    Handles the email verification endpoint.
-
-    Args:
-        request (HttpRequest): The HTTP request object.
-
-    Returns:
-        JsonResponse: A response indicating the result of the verification.
-    """
+def verify_email(request, uid=None, token=None):
+    """Handle email verification through path or query parameters."""
     db_alias = get_db_alias(request=request)
-    uid = request.GET.get('uid')
-    token = request.GET.get('token')
+    uid = uid or request.GET.get('uid')
+    token = token or request.GET.get('token')
     # If uid or token aren't exists in the request, return an error message
     if not uid or not token:
         return JsonResponse({"message": _("Missing required parameters.")}, status=400)
@@ -173,7 +165,7 @@ def verify_email(request):
         return JsonResponse({
             "message": _("A new verification email has been sent."),
             "new_verification_email_sent": True
-        }, status=400)
+        }, status=200)
     if expired_token:
         return JsonResponse({
             "message": _("Expired token. Send a new verification email to "

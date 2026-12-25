@@ -1,4 +1,3 @@
-
 """Accounts related urls"""
 from django.urls import path
 
@@ -19,6 +18,7 @@ urlpatterns = [
     path('sign-in-third-party/', SignInThirdPartyView.as_view(), name='sign-in-third-party'),
     path('sign-up/', SignUpView.as_view(), name='sign-up'),
     path('sign-up-third-party/', SignUpThirdPartyView.as_view(), name='sign-up-third-party'),
+    path('verify-email/<str:uid>/<path:token>/', verify_email, name='verify_email_path'),
     path('verify-email/', verify_email, name='verify_email'),
     path('verify-phone-number/', verify_phone_number, name='verify_phone_number'),
     path('update-profile/', UpdateProfileView.as_view(), name='update-profile'),

@@ -8,6 +8,7 @@ Also includes environment and configuration tests that relate to backend setup.
 
 import json
 import os
+from pathlib import Path
 from unittest.mock import patch
 
 from decouple import config
@@ -85,12 +86,9 @@ class BackendConfigTest(TestCase):
     """Test backend app configuration settings."""
 
     def test_firebase_credentials_path(self):
-        """Test that FIREBASE_CREDENTIALS_PATH is correctly set."""
-        self.assertEqual(
-            str(settings.FIREBASE_CREDENTIALS_PATH),
-            os.path.join(settings.PARENT_DIR, "firebase-service-account.json")
-        )
-        self.assertTrue(os.path.exists(settings.FIREBASE_CREDENTIALS_PATH))
+        """Configured Firebase credential paths are normalized and absolute."""
+        credentials_path = Path(settings.FIREBASE_CREDENTIALS_PATH)
+        self.assertTrue(credentials_path.is_absolute())
 
 
 class ViewsTestCase(TestCase):

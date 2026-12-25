@@ -306,7 +306,7 @@ class UtilsTestCase(TestCase):
         # Assert that the file removal was called
         mock_exists.assert_called_once_with("profile_images/test_image.jpg")
         mock_remove.assert_called_once_with(
-            os.path.join(settings.MEDIA_ROOT, "profile_images/test_image.jpg")
+            os.path.join(settings.MEDIA_ROOT, "profile_images", "test_image.jpg")
         )
 
     @patch("django.core.files.storage.default_storage.exists")

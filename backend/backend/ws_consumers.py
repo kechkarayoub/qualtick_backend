@@ -8,6 +8,7 @@ import logging
 import time
 
 from channels.generic.websocket import AsyncWebsocketConsumer
+from channels.exceptions import StopConsumer
 from django.contrib.auth.models import AnonymousUser
 from django.utils.translation import gettext_lazy as _
 
@@ -274,7 +275,7 @@ class ProfileConsumer(BaseConsumer):
         logger.info(f"ProfileConsumer.dispatch called with message: {message}")
         logger.info(f"Message type: {message.get('type')}")
         # Check if the method exists
-        handler_name = message.get('type', 'default')
+        handler_name = message.get('type', 'default').replace('.', '_')
         if hasattr(self, handler_name):
             logger.info(f"Found handler method: {handler_name}")
         else:
@@ -283,6 +284,9 @@ class ProfileConsumer(BaseConsumer):
             result = await super().dispatch(message)
             logger.info(f"Dispatch completed successfully for type: {message.get('type')}")
             return result
+        except StopConsumer:
+            logger.debug(f"Consumer stopped after handling {message.get('type')}")
+            raise
         except Exception as e:
-            logger.error(f"Dispatch failed for type {message.get('type')}: {str(e)}")
+            logger.exception(f"Dispatch failed for type {message.get('type')}: {e}")
             raise

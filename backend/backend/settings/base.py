@@ -287,11 +287,16 @@ def get_logging_config():
 
 LOGGING = get_logging_config()
 
-# Firebase configuration
-FIREBASE_CREDENTIALS_PATH = get_secret(
-    "FIREBASE_CREDENTIALS_PATH",
-    str(PARENT_DIR / "firebase-service-account.json")
+# Firebase configuration. Resolve relative values from the backend project root,
+# independent of the shell's current working directory and operating system.
+FIREBASE_CREDENTIALS_PATH = Path(
+    get_secret(
+        "FIREBASE_CREDENTIALS_PATH",
+        str(PARENT_DIR / "firebase-service-account.json")
+    )
 )
+if not FIREBASE_CREDENTIALS_PATH.is_absolute():
+    FIREBASE_CREDENTIALS_PATH = (PARENT_DIR / FIREBASE_CREDENTIALS_PATH).resolve()
 FIREBASE_PROJECT_ID = get_secret("FIREBASE_PROJECT_ID", "")
 FIREBASE_VAPID_KEY = get_secret("FIREBASE_VAPID_KEY", "")
 

@@ -6,11 +6,17 @@ from django.conf import settings
 from django.test import TestCase
 from rest_framework import status
 from rest_framework.test import APIClient, APIRequestFactory
+from rest_framework.renderers import JSONRenderer
 
 from accounts.models import User
 from accounts.repositories import UserRepository
 from accounts.views import SignInThirdPartyView
 from backend.utils import get_db_alias
+
+
+def render_login_data(user):
+    """Return the JSON representation of a user's login payload."""
+    return json.loads(JSONRenderer().render(user.to_login_dict()))
 
 
 class ThirdPartyAuthTestCase(TestCase):
@@ -364,7 +370,7 @@ class ThirdPartyAuthTestCase(TestCase):
         )
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.content.decode('utf-8'))
-        self.assertEqual(data.get("user"), self.user.to_login_dict())
+        self.assertEqual(data.get("user"), render_login_data(self.user))
         self.assertIsNone(data.get("message"))
         self.assertTrue(data.get("success"))
         self.assertTrue("access_token" in data)
@@ -387,7 +393,7 @@ class ThirdPartyAuthTestCase(TestCase):
         response.render()  # This will render the content
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.content.decode('utf-8'))
-        self.assertEqual(data.get("user"), self.user.to_login_dict())
+        self.assertEqual(data.get("user"), render_login_data(self.user))
         self.assertIsNone(data.get("message"))
         self.assertTrue(data.get("success"))
         self.assertTrue("access_token" in data)
@@ -568,7 +574,7 @@ class SignInViewTest(TestCase):
             return
         self.assertEqual(response.status_code, 200)
         data = json.loads(response.content.decode('utf-8'))
-        self.assertEqual(data.get("user"), self.user.to_login_dict())
+        self.assertEqual(data.get("user"), render_login_data(self.user))
         self.assertIsNone(data.get("message"))
         self.assertTrue(data.get("success"))
         self.assertTrue("access_token" in data)

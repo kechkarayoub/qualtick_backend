@@ -133,6 +133,8 @@ class User(AbstractUser):
             "id": self.id,
             "is_superuser": self.is_superuser,
             "is_user_phone_number_validated": self.is_user_phone_number_validated,
+            "is_user_email_validated": self.is_user_email_validated,
+            "date_joined": self.date_joined,
             "last_name": self.last_name,
             "permissions": PermissionService.get_user_permissions(self, db_alias=db_alias),
             "user_address": self.user_address,

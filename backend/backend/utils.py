@@ -6,6 +6,7 @@ import logging
 import os
 import random
 import string
+from pathlib import PurePosixPath
 from urllib.parse import parse_qs
 from zoneinfo import available_timezones, ZoneInfo
 
@@ -309,8 +310,12 @@ def remove_file(request, file_url):
     """
     # Convert the file URL to a relative file path
     relative_path = file_url.replace(request.build_absolute_uri(settings.MEDIA_URL), "")
-    # Construct the full path of the file in the storage directory
-    file_path = os.path.join(settings.MEDIA_ROOT, relative_path)
+    relative_path = PurePosixPath(relative_path.replace("\\", "/")).as_posix()
+    # Construct the full path with native separators for the current operating system.
+    file_path = os.path.join(
+        settings.MEDIA_ROOT,
+        *PurePosixPath(relative_path).parts,
+    )
     # Attempt to delete the file if it exists in the local filesystem
     if os.path.exists(file_path):
         os.remove(file_path)
@@ -440,7 +445,10 @@ def upload_file(request, file, directory, prefix=""):
     """
     if file:
         # Define the file path for saving the uploaded file
-        file_path = os.path.join(directory, f'{prefix}{file.name}')
+        # Storage keys use POSIX separators on every platform; filesystem paths
+        # are handled by the storage backend itself.
+        file_path = PurePosixPath(directory.replace("\\", "/"),
+                      f'{prefix}{file.name}').as_posix()
         # Save the file to the default storage location
         saved_path = default_storage.save(file_path, ContentFile(file.read()))
         # Construct the full URL for accessing the uploaded file

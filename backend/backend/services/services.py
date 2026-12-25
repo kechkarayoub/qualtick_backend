@@ -70,6 +70,10 @@ class GeolocationService:
             if data.get("status") == "fail":
                 raise GeolocationException(data.get("message",
                                                     "Geolocation service failed"))
+            country_code = data.get("countryCode") or data.get("country_code")
+            if country_code:
+                data["countryCode"] = country_code
+                data["country_code"] = country_code
             if use_cache:
                 cache.set(cache_key, data, cls.CACHE_TIMEOUT)
             return data

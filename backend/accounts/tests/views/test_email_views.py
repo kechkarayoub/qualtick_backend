@@ -215,7 +215,7 @@ class EmailVerificationTests(TestCase):
             is_user_email_validated=False)
         response = self.client.get('/accounts/verify-email/',
             {'uid': uid, 'token': token, 'resend_verification_email': "true"})
-        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.status_code, 200)
         self.user = UserRepository.get_by_id(self.user.id, db_alias=db_alias)
         self.assertFalse(self.user.is_user_email_validated)
         data = json.loads(response.content.decode('utf-8'))
