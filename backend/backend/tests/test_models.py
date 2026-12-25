@@ -10,6 +10,9 @@ This module provides tests for:
 - ContactMessageAdmin functionality
 """
 
+from datetime import timedelta
+from unittest.mock import patch
+
 from django.contrib import admin
 from django.contrib.admin.sites import AdminSite
 from django.contrib.auth import get_user_model
@@ -165,9 +168,14 @@ class ContactMessageModelTest(TestCase):
         # Update the contact and check that updated_at changes
         original_updated_at = contact.updated_at
         contact.admin_notes = 'Updated notes'
-        contact.save(using=db_alias or None)
+        expected_updated_at = original_updated_at + timedelta(seconds=1)
+        with patch(
+            'django.db.models.fields.timezone.now',
+            return_value=expected_updated_at,
+        ):
+            contact.save(using=db_alias or None)
         contact.refresh_from_db(using=db_alias or None)
-        self.assertGreater(contact.updated_at, original_updated_at)
+        self.assertEqual(contact.updated_at, expected_updated_at)
 
     def test_contact_message_user_foreign_key_cascade(self):
         """Test that deleting a user sets the contact message user to NULL."""
