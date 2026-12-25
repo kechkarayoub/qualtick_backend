@@ -52,7 +52,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         verbose = options['verbose']
-        environment = options['environment'] or "production"
+        environment = options['environment'] or "prd"
         if options['all']:
             self.check_all(environment=environment, verbose=verbose)
         else:
@@ -67,7 +67,7 @@ class Command(BaseCommand):
                 [options['check_db'], options['check_cache'], options['check_files']]):
                 self.show_basic_info(verbose)
 
-    def check_all(self, environment='production', verbose=False):
+    def check_all(self, environment='prd', verbose=False):
         """Run all health checks."""
         self.stdout.write(
             self.style.SUCCESS("Running comprehensive system health check..."))
@@ -184,7 +184,7 @@ class Command(BaseCommand):
                 self.stdout.write(self.style.ERROR("✗ Firebase credentials: NOT FOUND"))
         self.stdout.write("")
 
-    def check_configuration(self, environment='production', verbose=False):
+    def check_configuration(self, environment='prd', verbose=False):
         """Check configuration settings."""
         if verbose:
             self.stdout.write(self.style.HTTP_INFO("=== Configuration Check ==="))
@@ -243,7 +243,7 @@ class Command(BaseCommand):
             'WHATSAPP_INSTANCE_TOKEN',
             'WHATSAPP_INSTANCE_URL',
         ]
-        if environment == 'production':
+        if environment == 'prd':
             required_settings += [
                 'REDIS_URL',
                 'SECURE_BROWSER_XSS_FILTER',
@@ -266,7 +266,7 @@ class Command(BaseCommand):
             else:
                 self.stdout.write(self.style.ERROR(f"✗ {setting_name}: NOT SET"))
         # Check security settings in production
-        if settings.ENVIRONMENT == 'production':
+        if settings.ENVIRONMENT == 'prd':
             if settings.DEBUG:
                 self.stdout.write(
                     self.style.ERROR("✗ DEBUG should be False in production"))

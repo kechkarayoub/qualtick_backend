@@ -93,27 +93,24 @@ class TokenRefreshView(BaseTokenRefreshView):
                 }, status=status.HTTP_400_BAD_REQUEST)
             # Use our custom RefreshToken class
             refresh = RefreshToken(refresh_token_str)
-            # Generate new access token with parent_jti claim
-            new_access_token = refresh.access_token
-            data = {
-                'access': str(new_access_token)
-            }
-            # Optionally rotate refresh token (if ROTATE_REFRESH_TOKENS is True)
+            data = {}
+            # Rotate first so the returned access token points to the replacement
+            # refresh-token JTI rather than to a refresh token that is immediately
+            # blacklisted.
             if api_settings.ROTATE_REFRESH_TOKENS:
-                # Get user from refresh token
                 User = get_user_model()
                 user_id = refresh.payload.get('user_id')
                 user = UserRepository.get_by_id(user_id, db_alias=db_alias)
-                # Create new refresh token
                 new_refresh = RefreshToken.for_user(user)
+                data['access'] = str(new_refresh.access_token)
                 data['refresh'] = str(new_refresh)
-                # Blacklist old refresh token if blacklisting is enabled
                 if api_settings.BLACKLIST_AFTER_ROTATION:
                     try:
                         refresh.blacklist()
                     except AttributeError:
-                        # Token blacklisting not available
                         pass
+            else:
+                data['access'] = str(refresh.access_token)
             logger.info("Token refreshed successfully with parent_jti tracking")
             return Response(data, status=status.HTTP_200_OK)
         except TokenError as e:

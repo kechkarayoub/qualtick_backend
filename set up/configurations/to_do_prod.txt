@@ -27,7 +27,7 @@ Add or change logo image and icon:
     To check sent logo in email
     Logo: backend/static/images/logo.pmg
 
-Check backend/backend/settings/local.py and set appropriate settings in backend/backend/settings/production.py
+Check backend/backend/settings/local.py and set appropriate settings in backend/backend/settings/<env>.py
 
 For websockets:
-    Check CHANNEL_LAYERS in backend/backend/settings/production.py
+    Check CHANNEL_LAYERS in backend/backend/settings/<env>.py

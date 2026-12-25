@@ -34,13 +34,34 @@ class JWTAuthentication(BaseJWTAuthentication):
         """
         Authenticate the request and check if parent refresh token is blacklisted.
         """
-        db_alias = get_db_alias(request=request)
+        db_alias = get_db_alias(request=request, include_request_user=False)
         result = super().authenticate(request)
         if result is None:
             return result
         user, validated_token = result
+
+        # Rehydrate the authenticated user from resolved DB alias so request.user
+        # is bound to the correct tenant database.
+        if db_alias:
+            try:
+                user = User.objects.using(db_alias or None).get(pk=user.pk)
+            except User.DoesNotExist as exc:
+                raise exceptions.AuthenticationFailed(
+                    'User not found in selected tenant database.',
+                    code='user_not_found_in_tenant'
+                ) from exc
+
+        resolved_alias = get_db_alias(request=request, user=user, db_alias=db_alias)
+        if not user.is_active or getattr(user, 'is_user_deleted', False):
+            raise exceptions.AuthenticationFailed(
+                'User account is inactive.',
+                code='user_inactive'
+            )
+        request.db_alias = resolved_alias
+        user.db_alias = resolved_alias
+
         # Check if the parent refresh token is blacklisted
-        if self.is_parent_token_blacklisted(validated_token, db_alias=db_alias):
+        if self.is_parent_token_blacklisted(validated_token, db_alias=resolved_alias):
             logger.warning(
                 "User %s attempted to use access token from blacklisted parent session",
                 user.username

@@ -2,6 +2,8 @@
 """Accounts related views"""
 import logging
 
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.utils.translation import activate
 from django.utils.translation import gettext_lazy as _
 
@@ -119,6 +121,14 @@ class ResetPasswordView(APIView):
             return Response({
                 "message": _(error_message) if error_message else _(
                     "Invalid or expired reset token. Please request a new password reset."),
+                "success": False,
+            }, status=status.HTTP_400_BAD_REQUEST)
+        try:
+            validate_password(new_password, user)
+        except ValidationError as exc:
+            return Response({
+                "message": _("The new password does not meet the security requirements."),
+                "errors": list(exc.messages),
                 "success": False,
             }, status=status.HTTP_400_BAD_REQUEST)
         try:

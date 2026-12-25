@@ -143,7 +143,7 @@ LOCALE_PATHS = [
     BASE_DIR / 'backend' / 'locale',
 ]
 
-BACKEND_ENDPOINT = get_secret("BACKEND_ENDPOINT")
+BACKEND_ENDPOINT = get_secret("BACKEND_ENDPOINT", "http://127.0.0.1:8080")
 FRONTEND_ENDPOINT = get_secret("FRONTEND_ENDPOINT", "")
 
 # Google OAuth settings
@@ -180,6 +180,14 @@ REST_FRAMEWORK = {
         'rest_framework.parsers.MultiPartParser',
         'rest_framework.parsers.FormParser',
     ],
+    'DEFAULT_THROTTLE_CLASSES': (
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle',
+    ),
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': get_secret('API_RATE_LIMIT', '1500/hour'),
+        'user': get_secret('API_RATE_LIMIT', '1500/hour'),
+    },
 }
 
 # JWT Configuration
@@ -280,7 +288,12 @@ def get_logging_config():
 LOGGING = get_logging_config()
 
 # Firebase configuration
-FIREBASE_CREDENTIALS_PATH = PARENT_DIR / "firebase-service-account.json"
+FIREBASE_CREDENTIALS_PATH = get_secret(
+    "FIREBASE_CREDENTIALS_PATH",
+    str(PARENT_DIR / "firebase-service-account.json")
+)
+FIREBASE_PROJECT_ID = get_secret("FIREBASE_PROJECT_ID", "")
+FIREBASE_VAPID_KEY = get_secret("FIREBASE_VAPID_KEY", "")
 
 # Performance monitoring
 # This should be False in normal production

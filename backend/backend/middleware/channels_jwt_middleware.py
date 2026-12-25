@@ -60,6 +60,8 @@ def get_user_from_token(token, db_alias=''): # pylint: disable=too-many-return-s
         try:
             # Try to fetch the user from the database
             user = UserRepository.get_by_id(user_id, db_alias=db_alias)
+            if not user.is_active or user.is_user_deleted:
+                return AnonymousUser(), "user_inactive"
             return user, "valid"
         except User.DoesNotExist:
             # If user does not exist, return AnonymousUser
@@ -80,7 +82,8 @@ class QueryAuthMiddleware(BaseMiddleware): #pylint: disable=too-few-public-metho
     """
     async def __call__(self, scope, receive, send):
         # Parse the query string from the WebSocket connection
-        db_alias = get_db_alias()
+        db_alias = get_db_alias(scope=scope)
+        scope['db_alias'] = db_alias
         query_string = scope.get("query_string", b"").decode()
         query_params = parse_qs(query_string)
         # Extract the token from query params (e.g., ws://.../?token=...)

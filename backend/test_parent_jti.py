@@ -41,6 +41,6 @@ def test_parent_jti_implementation():
 
 if __name__ == "__main__":
     # Setup Django environment
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'backend.settings.development')
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'backend.settings')
     django.setup()
     test_parent_jti_implementation()

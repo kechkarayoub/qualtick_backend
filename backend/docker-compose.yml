@@ -39,6 +39,7 @@ services:
       - REDIS_URL=redis://redis:${REDIS_CONTAINER_INTERNAL_PORT}/0
       - DJANGO_SETTINGS_MODULE=backend.settings
       - PIPLINE=${PIPLINE}
+      - IS_LOCAL_ENVIRONMENT=${IS_LOCAL_ENVIRONMENT}
   redis:
     image: redis:7
     container_name: redis_container

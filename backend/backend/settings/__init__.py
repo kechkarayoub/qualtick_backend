@@ -9,11 +9,17 @@ from decouple import config
 from .base import *
 
 # Load environment-specific settings
-pipeline = get_secret("PIPLINE", "development")
+PIPLINE = get_secret("PIPLINE", "dev").lower()
+IS_LOCAL_ENVIRONMENT = get_secret("IS_LOCAL_ENVIRONMENT", "false").lower() == "true"
 
-if pipeline == "production":
+if PIPLINE == "prd":
     from .production import *
-else:
+elif PIPLINE == "stg":
+    from .preproduction import *
+elif PIPLINE == "dev":
+    from .development import *
+
+if IS_LOCAL_ENVIRONMENT:
     # Default to development settings
     from .local import *
     # Adjust logging for development

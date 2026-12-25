@@ -13,8 +13,8 @@ ALLOWED_HOSTS = ["*"]
 
 
 # Endpoints
-BACKEND_ENDPOINT = get_secret("BACKEND_ENDPOINT")
-FRONTEND_ENDPOINT = get_secret("FRONTEND_ENDPOINT")
+BACKEND_ENDPOINT = get_secret("BACKEND_ENDPOINT", "http://127.0.0.1:8080")
+FRONTEND_ENDPOINT = get_secret("FRONTEND_ENDPOINT", "")
 
 # CORS settings (more permissive for development)
 CORS_ALLOWED_ORIGINS = [
@@ -56,24 +56,31 @@ LANGUAGE_COOKIE_HTTPONLY = False
 LANGUAGE_COOKIE_SAMESITE = 'Lax'
 
 # Redis and Channel Layers (using Redis for reliable group messaging)
+REDIS_URL = get_secret("REDIS_URL", "redis://127.0.0.1:6379/0")
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
         "CONFIG": {
-            "hosts": [("redis", 6379)],  # Use Redis container name in Docker
+            "hosts": [REDIS_URL],
         },
     },
 }
 
 # Database configuration
+DB_HOST = get_secret("DB_IP", "localhost")
+DB_PORT = get_secret(
+    "DB_CONTAINER_EXTERNAL_PORT" if DB_HOST in ("localhost", "127.0.0.1")
+    else "DB_CONTAINER_INTERNAL_PORT",
+    "5432",
+)
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': get_secret("DB_NAME"),
-        'USER': get_secret("DB_USER_NM"),
-        'PASSWORD': get_secret("DB_USER_PW"),
-        'HOST': get_secret("DB_IP", "localhost"),
-        'PORT': get_secret("DB_CONTAINER_INTERNAL_PORT", "5432"),
+        'NAME': get_secret("DB_NAME", "qualitick"),
+        'USER': get_secret("DB_USER_NM", "postgres"),
+        'PASSWORD': get_secret("DB_USER_PW", "postgres"),
+        'HOST': DB_HOST,
+        'PORT': DB_PORT,
         'OPTIONS': {
             'connect_timeout': 10,
         },
@@ -82,12 +89,12 @@ DATABASES = {
 
 # Email configuration (console backend for development)
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-EMAIL_HOST = get_secret("EMAIL_HOST")
+EMAIL_HOST = get_secret("EMAIL_HOST", "")
 EMAIL_PORT = int(get_secret("EMAIL_PORT", 587))
 EMAIL_USE_TLS = get_secret("EMAIL_USE_TLS", "true").lower() == "true"
-EMAIL_HOST_USER = get_secret("EMAIL_HOST_USER")
-EMAIL_HOST_PASSWORD = get_secret("EMAIL_HOST_PASSWORD")
-DEFAULT_FROM_EMAIL = get_secret("DEFAULT_FROM_EMAIL")
+EMAIL_HOST_USER = get_secret("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = get_secret("EMAIL_HOST_PASSWORD", "")
+DEFAULT_FROM_EMAIL = get_secret("DEFAULT_FROM_EMAIL", "webmaster@localhost")
 
 
 # Technical service email
@@ -100,12 +107,12 @@ ENABLE_PHONE_NUMBER_VERIFICATION = get_secret("ENABLE_PHONE_NUMBER_VERIFICATION"
                                               "false").lower() == "true"
 
 # Environment
-ENVIRONMENT = "development"
+ENVIRONMENT = "dev"
 
 # WhatsApp configuration
-WHATSAPP_INSTANCE_ID = get_secret("WHATSAPP_INSTANCE_ID")
-WHATSAPP_INSTANCE_TOKEN = get_secret("WHATSAPP_INSTANCE_TOKEN")
-WHATSAPP_INSTANCE_URL = get_secret("WHATSAPP_INSTANCE_URL")
+WHATSAPP_INSTANCE_ID = get_secret("WHATSAPP_INSTANCE_ID", "")
+WHATSAPP_INSTANCE_TOKEN = get_secret("WHATSAPP_INSTANCE_TOKEN", "")
+WHATSAPP_INSTANCE_URL = get_secret("WHATSAPP_INSTANCE_URL", "")
 
 # Media configuration
 MEDIA_ROOT = PARENT_DIR / 'media_dev'

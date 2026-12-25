@@ -4,6 +4,8 @@ import logging
 
 from django.conf import settings
 from django.contrib.auth import authenticate
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.http import QueryDict
 from django.utils.translation import activate
 from django.utils.translation import gettext_lazy as _
@@ -153,6 +155,15 @@ class UpdateProfileView(APIView):
                 authenticated_user = authenticate(request, username=user.username,
                                                   password=data.get('current_password'))
                 if authenticated_user is not None:
+                    try:
+                        validate_password(data.get('new_password'), user)
+                    except ValidationError as exc:
+                        return Response({
+                            'message': _('The new password does not meet the security requirements.'),
+                            'errors': list(exc.messages),
+                            'success': False,
+                        }, status=status.HTTP_400_BAD_REQUEST)
+                    blacklist_user_tokens(user, db_alias=db_alias)
                     user.set_password(data.get('new_password'))
                     user.save(using=db_alias or None)
                     refresh = RefreshToken.for_user(user)
@@ -216,6 +227,14 @@ class UpdateProfileView(APIView):
             authenticated_user = authenticate(request, username=user.username,
                                               password=current_password)
             if authenticated_user is not None:
+                try:
+                    validate_password(new_password, user)
+                except ValidationError as exc:
+                    return Response({
+                        'message': _('The new password does not meet the security requirements.'),
+                        'errors': list(exc.messages),
+                        'success': False,
+                    }, status=status.HTTP_400_BAD_REQUEST)
                 # Blacklist all existing tokens for this user before setting new password
                 blacklist_user_tokens(user, db_alias=db_alias)
                 # Set new password and generate new tokens

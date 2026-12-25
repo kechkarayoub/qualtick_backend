@@ -3,7 +3,7 @@
 Production settings for backend project.
 """
 
-from .base import *
+from .base import get_secret, LOGGING, PARENT_DIR
 
 
 # Security settings
@@ -102,7 +102,7 @@ DEFAULT_FROM_EMAIL = get_secret("DEFAULT_FROM_EMAIL")
 EMAIL_TIMEOUT = 10
 
 # Environment
-ENVIRONMENT = "production"
+ENVIRONMENT = "prd"
 
 # WhatsApp configuration
 WHATSAPP_INSTANCE_ID = get_secret("WHATSAPP_INSTANCE_ID")

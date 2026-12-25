@@ -115,16 +115,17 @@ def verify_user_phone_number(uid, verification_code_,
     # The email is already validated
     if user.is_user_phone_number_validated:
         return True, True, False, False
-    # the verification_code is expired (not the same day)
+    # Handle an explicit resend before evaluating the old code's expiry.
+    if resend_verification_phone_number_code:
+        if user.nbr_phone_number_verification_code_used >= settings.PHONE_NUMBER_VERIFICATION_CODE_QUOTA:
+            return False, False, False, True
+        send_phone_number_verification_code(user)
+        return False, False, True, False
+    # The verification code is expired.
     if user.user_phone_number_verification_code_generated_at and (
             user.user_phone_number_verification_code_generated_at + datetime.timedelta(
         minutes=settings.NUMBER_MINUTES_BEFORE_PHONE_NUMBER_VERIFICATION_CODE_EXPIRATION)) < now():
         return False, False, True, False
-    # The resend_verification_phone_number_code is True
-    if resend_verification_phone_number_code:
-        if user.nbr_phone_number_verification_code_used >= settings.PHONE_NUMBER_VERIFICATION_CODE_QUOTA:   # pylint: disable=line-too-long
-            return False, False, False, True
-        send_phone_number_verification_code(user)
     # If the token is valid, the email address will be validated
     if user.user_phone_number_verification_code == verification_code_:
         user.is_user_phone_number_validated = True

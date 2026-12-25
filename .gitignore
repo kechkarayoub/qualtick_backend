@@ -67,8 +67,6 @@ db.sqlite3-journal
 media/
 media_dev/
 staticfiles/
-**/migrations/**.py
-!**/migrations/__init__.py
 secret.txt
 secrets.json
 
@@ -84,6 +82,7 @@ venv.bak/
 *.env.*
 !.env.example
 !**/.env.example
+!valeurs.env.txt
 
 # Celery
 celerybeat-schedule

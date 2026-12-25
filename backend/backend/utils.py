@@ -6,6 +6,7 @@ import logging
 import os
 import random
 import string
+from urllib.parse import parse_qs
 from zoneinfo import available_timezones, ZoneInfo
 
 import requests
@@ -119,19 +120,154 @@ def get_local_datetime(datetime_to_localize, custom_timezone):
     return localtime(datetime_to_localize, timezone=timezone_object)
 
 
-def get_db_alias(request=None, user=None):
+def _normalize_alias(alias):
+    """Normalize a candidate DB alias value."""
+    if alias is None:
+        return ''
+    if not isinstance(alias, str):
+        alias = str(alias)
+    return alias.strip()
+
+
+def _extract_ws_headers(scope):
+    """Extract websocket headers from ASGI scope as a lowercase dict."""
+    headers = {}
+    raw_headers = scope.get('headers') or []
+    for item in raw_headers:
+        if not isinstance(item, (list, tuple)) or len(item) != 2:
+            continue
+        key, value = item
+        try:
+            key_str = key.decode().lower()
+            value_str = value.decode()
+        except Exception:  # pylint: disable=broad-exception-caught
+            continue
+        headers[key_str] = value_str
+    return headers
+
+
+def _extract_user_alias(user):
+    """Extract alias from user attributes/state if present."""
+    if not user:
+        return ''
+    for attr in ('db_alias', 'tenant_db_alias'):
+        if hasattr(user, attr):
+            candidate = _normalize_alias(getattr(user, attr, ''))
+            if candidate:
+                return candidate
+    state = getattr(user, '_state', None)
+    state_db = _normalize_alias(getattr(state, 'db', '')) if state else ''
+    if state_db:
+        return state_db
+    return ''
+
+
+def get_db_alias(request=None, user=None, scope=None, db_alias='', include_request_user=True):
     """
-    Determine the database alias to use based on the request.
+    Determine the database alias to use.
+
+    Resolution order (first valid match wins):
+      1) Explicit db_alias argument
+      2) request.db_alias / request.tenant_db_alias
+      3) request headers/query params
+      4) websocket scope values/headers/query params
+      5) user.db_alias / user.tenant_db_alias / user._state.db
+      6) settings.DEFAULT_DB_ALIAS (if configured and valid)
+
     Args:
         request (HttpRequest): The incoming HTTP request object (optional).
         user (User): The user object (optional).
+        scope (dict): ASGI websocket scope (optional).
+        db_alias (str): Explicit alias override (optional).
+        include_request_user (bool): If True, try resolving alias from request.user.
+
     Returns:
-        str: The database alias to use.
+        str: The database alias to use, or empty string if none can be resolved.
     """
-    if request and hasattr(request, 'db_alias'):
-        return request.db_alias
-    if user and hasattr(user, 'db_alias'):
-        return user.db_alias
+    candidates = []
+
+    # 1) Explicit override
+    explicit_alias = _normalize_alias(db_alias)
+    if explicit_alias:
+        candidates.append(explicit_alias)
+
+    # 2) Request-level aliases
+    if request is not None:
+        raw_request = getattr(request, '_request', request)
+
+        for attr in ('db_alias', 'tenant_db_alias'):
+            candidate = _normalize_alias(getattr(request, attr, ''))
+            if candidate:
+                candidates.append(candidate)
+            candidate = _normalize_alias(getattr(raw_request, attr, ''))
+            if candidate:
+                candidates.append(candidate)
+
+        # 3) HTTP headers/query params (Request/WSGIRequest compatible)
+        request_headers = getattr(raw_request, 'headers', None)
+        if request_headers is not None:
+            candidates.extend([
+                _normalize_alias(request_headers.get('X-DB-Alias', '')),
+                _normalize_alias(request_headers.get('X-Tenant-DB-Alias', '')),
+            ])
+
+        request_meta = getattr(raw_request, 'META', {}) or {}
+        candidates.extend([
+            _normalize_alias(request_meta.get('HTTP_X_DB_ALIAS', '')),
+            _normalize_alias(request_meta.get('HTTP_X_TENANT_DB_ALIAS', '')),
+        ])
+
+        request_get = getattr(raw_request, 'GET', None)
+        if request_get is not None:
+            candidates.extend([
+                _normalize_alias(request_get.get('db_alias', '')),
+                _normalize_alias(request_get.get('tenant_db_alias', '')),
+                _normalize_alias(request_get.get('tenant', '')),
+            ])
+
+        if include_request_user:
+            candidates.append(_extract_user_alias(getattr(raw_request, 'user', None)))
+
+    # 4) WebSocket scope aliases
+    if scope:
+        candidates.extend([
+            _normalize_alias(scope.get('db_alias', '')),
+            _normalize_alias(scope.get('tenant_db_alias', '')),
+        ])
+        ws_headers = _extract_ws_headers(scope)
+        candidates.extend([
+            _normalize_alias(ws_headers.get('x-db-alias', '')),
+            _normalize_alias(ws_headers.get('x-tenant-db-alias', '')),
+        ])
+        raw_query_string = scope.get('query_string', b'') or b''
+        if raw_query_string:
+            try:
+                qs = parse_qs(raw_query_string.decode())
+                candidates.extend([
+                    _normalize_alias((qs.get('db_alias') or [''])[0]),
+                    _normalize_alias((qs.get('tenant_db_alias') or [''])[0]),
+                    _normalize_alias((qs.get('tenant') or [''])[0]),
+                ])
+            except Exception:  # pylint: disable=broad-exception-caught
+                pass
+        candidates.append(_extract_user_alias(scope.get('user')))
+
+    # 5) Explicit user argument
+    candidates.append(_extract_user_alias(user))
+
+    # Keep only non-empty candidates and return first valid alias.
+    for candidate in candidates:
+        candidate = _normalize_alias(candidate)
+        if not candidate:
+            continue
+        if candidate in connections.databases:
+            return candidate
+
+    # 6) Default configured alias
+    default_alias = _normalize_alias(getattr(settings, 'DEFAULT_DB_ALIAS', ''))
+    if default_alias and default_alias in connections.databases:
+        return default_alias
+
     return ''
 
 
@@ -211,7 +347,7 @@ def send_sms(sms_content, receivers_numbers, handle_error=False, do_not_mock_api
     :return: response_data: (dict) A dictionary that contains nbr_verification_codes_sent
         and all_verification_codes_sent
     """
-    if settings.ENVIRONMENT == "development":
+    if settings.ENVIRONMENT == "dev":
         logger.info(f"sms_content: {sms_content}")
         logger.info(f"receivers_numbers: {receivers_numbers}")
     else:
@@ -244,7 +380,7 @@ def send_whatsapp(whatsapp_content, receivers_numbers, handle_error=False,
         and all_verification_codes_sent
     :param do_not_mock_api: (bool) Flag to run api even if it is for testing.
     """
-    if settings.ENVIRONMENT == "development":
+    if settings.ENVIRONMENT == "dev":
         logger.info(f"whatsapp_content: {whatsapp_content}")
         logger.info(f"receivers_numbers: {receivers_numbers}")
     else:

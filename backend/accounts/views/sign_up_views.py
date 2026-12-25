@@ -65,13 +65,10 @@ class SignUpView(APIView):
         # if image_url:
         #     data['image_url'] = image_url
 
-        serializer = UserSerializer(data=data)
+        serializer = UserSerializer(data=data, context={'db_alias': db_alias})
         user = None
         if serializer.is_valid():
-            user = serializer.save()
-            # Set password securely after user is created
-            user.set_password(data['password'])
-            user.save(using=db_alias or None)
+            user = serializer.save(password=data.get('password'))
             message = _('Your account is created successfully. Log in with your username '
                         'and password.')
             # Send verification email if enabled and user is not validated
@@ -182,11 +179,15 @@ class SignUpThirdPartyView(APIView):
             'user_image_url': user_image_url or "",
             'is_user_email_validated': True,
         }
-        serializer = UserSerializer(data=data)
+        data.pop('is_user_email_validated', None)
+        serializer = UserSerializer(data=data, context={'db_alias': db_alias})
         if serializer.is_valid():
             user = serializer.save()
+            user.is_user_email_validated = True
+            user.save(using=db_alias or None,
+                      update_fields=['is_user_email_validated'])
             refresh = RefreshToken.for_user(user)
-            user_data = user.to_login_dict()
+            user_data = user.to_login_dict(db_alias=db_alias)
             return Response({
                 "access_token": str(refresh.access_token),
                 "refresh_token": str(refresh),

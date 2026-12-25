@@ -1,1 +1,11 @@
 */venv
+.venv/
+.env
+.env.*
+!.env.example
+firebase-service-account.json
+*.sqlite3
+__pycache__/
+*.py[cod]
+media_dev/
+logs/

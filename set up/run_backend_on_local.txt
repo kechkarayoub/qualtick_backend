@@ -1,56 +1,163 @@
-Prerequisites
+Guide de démarrage local — Windows / PowerShell
+===============================================
 
-- Docker and Docker Compose (preferred for this repo)
-- (Optional) Python 3.10+ and Git if running locally without Docker
+Cette procédure lance Django et le serveur WebSocket directement sur Windows.
+PostgreSQL et Redis doivent aussi tourner localement. Firebase est facultatif pour
+le démarrage, mais les fonctions Firebase (authentification Firebase et push FCM)
+nécessitent un compte de service configuré.
 
-Preferred: Run using Docker Compose
+Prérequis
+---------
 
-1) Open a terminal and navigate to the backend folder
+- Python 3.12 (version correspondant à l’environnement Python fourni dans le dépôt).
+- PostgreSQL accessible sur le port 5432, avec un utilisateur et un mot de passe.
+- Redis accessible sur le port 6379. Sur Windows, Redis peut être lancé via WSL ou
+	Docker, même si Django lui-même est exécuté directement dans PowerShell.
+- Le dépôt téléchargé sur la machine.
+
+1. Ouvrir PowerShell dans le dossier du backend
+-----------------------------------------------
 
 ```powershell
-cd "qualitick_backend\backend"
+Set-Location "C:\Users\PC\Desktop\Qualitick\qualitick_backend\backend"
 ```
 
-2) Build and start containers
+Toutes les commandes Django ci-dessous doivent être exécutées depuis ce dossier.
+
+2. Créer et activer l’environnement Python
+-------------------------------------------
 
 ```powershell
-docker-compose build
-docker-compose up -d
-# To view logs:
-docker-compose logs -f
-# To stop:
-docker-compose down
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-3) Environment / secrets
-
-- If the `docker-compose.yml` expects env files, create a `.env` or pass environment variables. Example:
-
-	- Create `backend/.env.local` with values used by your compose file (SECRET_KEY, FIREBASE_SERVICE_ACCOUNT, etc.)
-
-- If a service requires `firebase-service-account.json`, mount it or point the container to it via env var.
-
-Alternative: Run without Docker (local Python virtualenv)
-
-1) Create and activate virtualenv
+Si PowerShell bloque l’activation du venv, exécuter dans la même fenêtre :
 
 ```powershell
-python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-2) Install dependencies and migrate
+3. Créer le fichier local d’environnement
+-----------------------------------------
 
 ```powershell
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver 0.0.0.0:8000
+Copy-Item .env.example .env
 ```
 
-Notes
+Modifier `backend/.env` (ne pas le commiter) et adapter au minimum :
 
-- Docker Compose will usually start additional services like Redis or Celery if configured.
-- If containers fail, run `docker-compose down --volumes` and retry after clearing stale volumes.
-- Ask me to add a sample `.env` template tailored to this repo if you want.
+- `DB_NAME`, `DB_USER_NM` et `DB_USER_PW` selon PostgreSQL local ;
+- `DB_IP=127.0.0.1` pour PostgreSQL local ou Docker publié sur Windows. Lorsque
+	DB_IP est local, Django utilise `DB_CONTAINER_EXTERNAL_PORT` (5434 dans le
+	`.env` actuel) ; si DB_IP vaut `postgres` dans le réseau Compose, il utilise le
+	port interne `DB_CONTAINER_INTERNAL_PORT` (5432) ;
+- `REDIS_URL=redis://127.0.0.1:6379/0` pour Redis local ;
+- `DJANGO_SECRET_KEY` avec une valeur propre au poste, même si le défaut de
+	développement permet de démarrer ;
+- `GOOGLE_SIGN_IN_WEB_CLIENT_ID` seulement si la connexion Google est testée.
+
+Les champs SMTP et WhatsApp peuvent rester vides en local. Les e-mails de
+développement utilisent la console Django. Firebase n’est pas requis pour démarrer
+le serveur ; pour tester les fonctions Firebase, récupérer une clé de compte de
+service depuis la console Firebase, la placer dans `backend/` sans la commiter, puis
+renseigner `FIREBASE_CREDENTIALS_PATH` dans `.env`. Voir aussi
+[valeurs.env.txt](valeurs.env.txt) pour les étapes détaillées permettant d’obtenir
+`FIREBASE_CREDENTIALS_PATH`, `FIREBASE_PROJECT_ID`, `FIREBASE_VAPID_KEY` et
+`GOOGLE_SIGN_IN_WEB_CLIENT_ID`.
+
+4. Démarrer PostgreSQL et Redis
+-------------------------------
+
+Démarrer les services installés localement, puis vérifier qu’ils écoutent aux ports
+5432 et 6379. Créer une base PostgreSQL correspondant à `DB_NAME` et attribuer les
+droits à l’utilisateur `DB_USER_NM`.
+
+Si Docker Desktop est disponible, le Compose du dépôt peut démarrer uniquement les
+services PostgreSQL et Redis, sans lancer le conteneur backend :
+
+```powershell
+docker compose up -d postgres redis
+docker compose ps
+```
+
+Dans ce scénario, le `.env` doit garder `DB_IP=127.0.0.1`, renseigner
+`DB_CONTAINER_EXTERNAL_PORT` avec le port publié (par exemple 5434) et utiliser
+`REDIS_URL=redis://127.0.0.1:6379/0` pour que Django exécuté sur Windows joigne les
+ports publiés des conteneurs. Pour arrêter ces dépendances :
+
+```powershell
+docker compose stop postgres redis
+```
+
+5. Appliquer les migrations et créer un administrateur
+------------------------------------------------------
+
+```powershell
+python manage.py check
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+6. Lancer l’API Django
+---------------------
+
+Dans la première fenêtre PowerShell, toujours depuis le dossier `backend/` :
+
+```powershell
+python manage.py runserver 127.0.0.1:8080
+```
+
+L’API et l’administration Django sont accessibles sur
+`http://127.0.0.1:8080/` et `http://127.0.0.1:8080/admin/`.
+
+7. Lancer le serveur WebSocket
+------------------------------
+
+Ouvrir une deuxième fenêtre PowerShell, activer le même environnement virtuel et
+revenir dans `backend/` :
+
+```powershell
+Set-Location "C:\Users\PC\Desktop\Qualitick\qualitick_backend\backend"
+.\.venv\Scripts\Activate.ps1
+daphne -b 127.0.0.1 -p 9000 backend.asgi:application
+```
+
+Le serveur WebSocket écoute sur `ws://127.0.0.1:9000/`. Garder les deux fenêtres
+ouvertes pendant le développement. Arrêter chaque processus avec `Ctrl+C`.
+
+8. Lancer les tests
+-------------------
+
+Les tests Django ont besoin d’une base de données accessible selon la configuration
+du projet. Depuis `backend/` :
+
+```powershell
+python manage.py test
+```
+
+Dépannage
+---------
+
+- `could not translate host name "postgres"` : le fichier `.env` est encore
+	configuré pour Docker ; pour un PostgreSQL local, utiliser `DB_IP=127.0.0.1`.
+- Erreur de connexion PostgreSQL : vérifier que le service tourne, que la base et
+	l’utilisateur existent, et que nom/mot de passe/port concordent avec `.env`.
+- `password authentication failed` : le volume PostgreSQL peut avoir été initialisé
+	avec un ancien mot de passe. Modifier `DB_USER_PW` dans `.env` ne change pas le mot
+	de passe du rôle dans une base déjà créée. Se connecter au conteneur avec un rôle
+	administrateur et aligner le mot de passe du rôle `DB_USER_NM` sur `DB_USER_PW`,
+	ou mettre dans `.env` le mot de passe actuellement configuré dans PostgreSQL.
+	Ne pas exécuter `docker compose down -v` sauf si la suppression définitive des
+	données locales est voulue.
+- Erreur Redis ou WebSocket : vérifier Redis sur le port 6379 et la valeur
+	`REDIS_URL`; les WebSockets nécessitent le processus Daphne à part.
+- Erreur Firebase lors d’une fonction qui l’utilise : configurer le fichier de
+	compte de service et le chemin `FIREBASE_CREDENTIALS_PATH`. Le fichier contient
+	une clé privée : ne pas le publier ni le commiter.
+- Si l’activation de l’environnement virtuel est refusée par PowerShell, appliquer
+	l’étape 2 dans la même fenêtre de terminal.
 

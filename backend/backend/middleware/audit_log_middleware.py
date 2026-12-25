@@ -82,8 +82,10 @@ class AuditLogMiddleware:
 
         from backend.services.audit_log_service import AuditLogService
         from backend.models import AuditLog
+        from backend.utils import get_db_alias
 
         user = request.user if request.user.is_authenticated else None
+        db_alias = get_db_alias(request=request, user=user)
         outcome = (
             AuditLog.OUTCOME_SUCCESS
             if response.status_code < 400
@@ -98,4 +100,5 @@ class AuditLogMiddleware:
             user=user,
             description=f"{request.method} {request.path} → {response.status_code}",
             request=request,
+            db_alias=db_alias,
         )

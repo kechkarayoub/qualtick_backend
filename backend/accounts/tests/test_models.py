@@ -119,7 +119,7 @@ class UserModelTest(TestCase):
     def test_to_login_dict(self):
         """Test the to_login_dict method."""
         user_login_dict = self.user.to_login_dict()
-        self.assertEqual(len(user_login_dict.keys()), 18)
+        self.assertEqual(len(user_login_dict.keys()), 20)
         self.assertEqual(user_login_dict.get("current_language"),
                          self.user.current_language)
         self.assertEqual(user_login_dict.get("email"), self.user.email)
@@ -128,6 +128,7 @@ class UserModelTest(TestCase):
         self.assertEqual(user_login_dict.get("is_user_phone_number_validated"),
                          self.user.is_user_phone_number_validated)
         self.assertEqual(user_login_dict.get("last_name"), self.user.last_name)
+        self.assertEqual(user_login_dict.get("permissions"), [])
         self.assertEqual(user_login_dict.get("user_address"), self.user.user_address)
         self.assertEqual(user_login_dict.get("user_birthday"), self.user.user_birthday)
         self.assertEqual(user_login_dict.get("user_cin"), self.user.user_cin)
