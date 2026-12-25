@@ -1,0 +1,344 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-09 22:45+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: English <en@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin.py:76
+#, python-format
+msgid "%(count)d message(s) marked as in progress."
+msgstr "%(count)d message(s) marked as in progress."
+
+#: admin.py:79
+msgid "Mark as in progress"
+msgstr "Mark as in progress"
+
+#: admin.py:88
+#, python-format
+msgid "%(count)d message(s) marked as resolved."
+msgstr "%(count)d message(s) marked as resolved."
+
+#: admin.py:91
+msgid "Mark as resolved"
+msgstr "Mark as resolved"
+
+#: admin.py:100
+#, python-format
+msgid "%(count)d message(s) marked as closed."
+msgstr "%(count)d message(s) marked as closed."
+
+#: admin.py:103
+msgid "Mark as closed"
+msgstr "Mark as closed"
+
+#: models/models.py:12
+msgid "Technical Support"
+msgstr "Technical Support"
+
+#: models/models.py:13
+msgid "Billing & Account"
+msgstr "Billing & Account"
+
+#: models/models.py:14
+msgid "Feature Request"
+msgstr "Feature Request"
+
+#: models/models.py:15
+msgid "Partnership"
+msgstr "Partnership"
+
+#: models/models.py:16
+msgid "Other"
+msgstr "Other"
+
+#: models/models.py:19
+msgid "New"
+msgstr "New"
+
+#: models/models.py:20
+msgid "In Progress"
+msgstr "In Progress"
+
+#: models/models.py:21
+msgid "Resolved"
+msgstr "Resolved"
+
+#: models/models.py:22
+msgid "Closed"
+msgstr "Closed"
+
+#: models/models.py:27
+msgid "Full Name"
+msgstr "Full Name"
+
+#: models/models.py:28
+msgid "The full name of the person contacting us"
+msgstr "The full name of the person contacting us"
+
+#: models/models.py:31
+msgid "Email Address"
+msgstr "Email Address"
+
+#: models/models.py:32
+msgid "Email address for response"
+msgstr "Email address for response"
+
+#: models/models.py:37
+msgid "Subject"
+msgstr "Subject"
+
+#: models/models.py:38
+msgid "Category of the inquiry"
+msgstr "Category of the inquiry"
+
+#: models/models.py:42
+msgid "Message"
+msgstr "Message"
+
+#: models/models.py:43
+msgid "The detailed message from the user"
+msgstr "The detailed message from the user"
+
+#: models/models.py:50
+msgid "Status"
+msgstr "Status"
+
+#: models/models.py:51
+msgid "Current status of the message"
+msgstr "Current status of the message"
+
+#: models/models.py:56
+msgid "Created At"
+msgstr "Created At"
+
+#: models/models.py:57
+msgid "When the message was submitted"
+msgstr "When the message was submitted"
+
+#: models/models.py:61
+msgid "Updated At"
+msgstr "Updated At"
+
+#: models/models.py:62
+msgid "When the message was last updated"
+msgstr "When the message was last updated"
+
+#: models/models.py:70
+msgid "User"
+msgstr "User"
+
+#: models/models.py:71
+msgid "Associated user account if logged in"
+msgstr "Associated user account if logged in"
+
+#: models/models.py:76
+msgid "Admin Notes"
+msgstr "Admin Notes"
+
+#: models/models.py:77
+msgid "Internal notes for administrators"
+msgstr "Internal notes for administrators"
+
+#: models/models.py:83
+msgid "Contact Message"
+msgstr "Contact Message"
+
+#: models/models.py:84
+msgid "Contact Messages"
+msgstr "Contact Messages"
+
+#: serializers.py:32
+msgid "Message must be at least 10 characters long"
+msgstr "Message must be at least 10 characters long"
+
+#: serializers.py:42
+msgid "Name is required"
+msgstr "Name is required"
+
+#: services/services.py:47 tests/test_views.py:185
+msgid "Geolocation service unavailable. Try again later."
+msgstr "Geolocation service unavailable. Try again later."
+
+#: services/services.py:78
+msgid "Geolocation service unavailable"
+msgstr "Geolocation service unavailable"
+
+#: services/services.py:96
+#, python-brace-format
+msgid "Your verification code is: {code}"
+msgstr "Your verification code is: {code}"
+
+#: services/services.py:103
+msgid "Failed to send verification code"
+msgstr "Failed to send verification code"
+
+#: services/services.py:107
+msgid "Message sending service unavailable"
+msgstr "Message sending service unavailable"
+
+#: services/services.py:128
+msgid "Bulk message sending failed"
+msgstr "Bulk message sending failed"
+
+#: services/services.py:219
+msgid "Invalid email address"
+msgstr "Invalid email address"
+
+#: settings/base.py:132
+msgid "Arabic"
+msgstr "Arabic"
+
+#: settings/base.py:133
+msgid "English"
+msgstr "English"
+
+#: settings/base.py:134
+msgid "French"
+msgstr "French"
+
+#: templates/emails/footer.html:6
+#, python-format
+msgid "%(current_year)s © %(app_name)s. All rights reserved."
+msgstr "%(current_year)s © %(app_name)s. All rights reserved."
+
+#: utils.py:80 utils.py:158
+msgid "Select"
+msgstr "Select"
+
+#: utils.py:158
+msgid "Apple"
+msgstr "Apple"
+
+#: utils.py:158
+msgid "Default"
+msgstr "Default"
+
+#: utils.py:159
+msgid "Facebook"
+msgstr "Facebook"
+
+#: utils.py:159
+msgid "Google"
+msgstr "Google"
+
+#: utils.py:160
+msgid "Sms"
+msgstr "Sms"
+
+#: utils.py:160
+msgid "Yahoo"
+msgstr "Yahoo"
+
+#: utils.py:160
+msgid "Whatsapp"
+msgstr "Whatsapp"
+
+#: utils.py:160
+msgid "X"
+msgstr "X"
+
+#: views/views.py:65
+msgid "An unexpected error occurred"
+msgstr "An unexpected error occurred"
+
+#: views/views.py:130
+msgid ""
+"Your message has been sent successfully. We will get back to you within 24 "
+"hours."
+msgstr ""
+"Your message has been sent successfully. We will get back to you within 24 "
+"hours."
+
+#: views/views.py:137
+msgid "Failed to create message"
+msgstr "Failed to create message"
+
+#: views/views.py:142
+msgid "Please correct the errors below."
+msgstr "Please correct the errors below."
+
+#: views/views.py:149
+msgid "An error occurred while sending your message. Please try again later."
+msgstr "An error occurred while sending your message. Please try again later."
+
+#: views/views.py:208
+msgid "An error occurred while fetching messages."
+msgstr "An error occurred while fetching messages."
+
+#: views/views.py:231 views/views.py:300
+msgid "Message not found"
+msgstr "Message not found"
+
+#: views/views.py:239
+msgid "You do not have permission to view this message"
+msgstr "You do not have permission to view this message"
+
+#: views/views.py:253
+msgid "An error occurred while fetching the message."
+msgstr "An error occurred while fetching the message."
+
+#: views/views.py:281
+msgid "Status is required"
+msgstr "Status is required"
+
+#: views/views.py:289
+msgid "Invalid status. Must be one of: new, in_progress, resolved, closed"
+msgstr "Invalid status. Must be one of: new, in_progress, resolved, closed"
+
+#: views/views.py:309
+msgid "Status updated successfully"
+msgstr "Status updated successfully"
+
+#: views/views.py:317
+msgid "An error occurred while updating the message."
+msgstr "An error occurred while updating the message."
+
+#: views/views.py:344
+msgid "An error occurred while fetching statistics."
+msgstr "An error occurred while fetching statistics."
+
+#: ws_consumers.py:138
+msgid "Connected to profile updates"
+msgstr "Connected to profile updates"
+
+#: ws_consumers.py:171
+msgid "Unknown message type"
+msgstr "Unknown message type"
+
+#: ws_consumers.py:173
+msgid "Invalid JSON format"
+msgstr "Invalid JSON format"
+
+#: ws_consumers.py:176
+msgid "Internal server error"
+msgstr "Internal server error"
+
+#: ws_consumers.py:202
+msgid "Error processing profile update"
+msgstr "Error processing profile update"
+
+#: ws_consumers.py:224
+msgid "Error processing profile password update"
+msgstr "Error processing profile password update"
+
+#: ws_consumers.py:245
+msgid "Error processing profile password reset"
+msgstr "Error processing profile password reset"
+
+#: ws_consumers.py:261
+msgid "Error processing notification"
+msgstr "Error processing notification"

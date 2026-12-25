@@ -1,0 +1,349 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-09 22:44+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: French <fr@li.org>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: admin.py:76
+#, python-format
+msgid "%(count)d message(s) marked as in progress."
+msgstr "%(count)d message(s) marqués comme en cours."
+
+#: admin.py:79
+msgid "Mark as in progress"
+msgstr "Marquer comme en cours"
+
+#: admin.py:88
+#, python-format
+msgid "%(count)d message(s) marked as resolved."
+msgstr "%(count)d message(s) marqués comme résolus."
+
+#: admin.py:91
+msgid "Mark as resolved"
+msgstr "Marquer comme résolu"
+
+#: admin.py:100
+#, python-format
+msgid "%(count)d message(s) marked as closed."
+msgstr "%(count)d message(s) marqués comme fermés."
+
+#: admin.py:103
+msgid "Mark as closed"
+msgstr "Marquer comme fermé"
+
+#: models/models.py:12
+msgid "Technical Support"
+msgstr "Support technique"
+
+#: models/models.py:13
+msgid "Billing & Account"
+msgstr "Facturation et compte"
+
+#: models/models.py:14
+msgid "Feature Request"
+msgstr "Demande de fonctionnalité"
+
+#: models/models.py:15
+msgid "Partnership"
+msgstr "Partenariat"
+
+#: models/models.py:16
+msgid "Other"
+msgstr "Autre"
+
+#: models/models.py:19
+msgid "New"
+msgstr "Nouveau"
+
+#: models/models.py:20
+msgid "In Progress"
+msgstr "En cours"
+
+#: models/models.py:21
+msgid "Resolved"
+msgstr "Résolu"
+
+#: models/models.py:22
+msgid "Closed"
+msgstr "Fermé"
+
+#: models/models.py:27
+msgid "Full Name"
+msgstr "Nom complet"
+
+#: models/models.py:28
+msgid "The full name of the person contacting us"
+msgstr "Le nom complet de la personne qui nous contacte"
+
+#: models/models.py:31
+msgid "Email Address"
+msgstr "Adresse e-mail"
+
+#: models/models.py:32
+msgid "Email address for response"
+msgstr "Adresse e-mail pour la réponse"
+
+#: models/models.py:37
+msgid "Subject"
+msgstr "Sujet"
+
+#: models/models.py:38
+msgid "Category of the inquiry"
+msgstr "Catégorie de la demande"
+
+#: models/models.py:42
+msgid "Message"
+msgstr "Message"
+
+#: models/models.py:43
+msgid "The detailed message from the user"
+msgstr "Le message détaillé de l'utilisateur"
+
+#: models/models.py:50
+msgid "Status"
+msgstr "Statut"
+
+#: models/models.py:51
+msgid "Current status of the message"
+msgstr "Statut actuel du message"
+
+#: models/models.py:56
+msgid "Created At"
+msgstr "Créé le"
+
+#: models/models.py:57
+msgid "When the message was submitted"
+msgstr "Quand le message a été soumis"
+
+#: models/models.py:61
+msgid "Updated At"
+msgstr "Mis à jour le"
+
+#: models/models.py:62
+msgid "When the message was last updated"
+msgstr "Quand le message a été mis à jour pour la dernière fois"
+
+#: models/models.py:70
+msgid "User"
+msgstr "Utilisateur"
+
+#: models/models.py:71
+msgid "Associated user account if logged in"
+msgstr "Compte utilisateur associé si connecté"
+
+#: models/models.py:76
+msgid "Admin Notes"
+msgstr "Notes administrateur"
+
+#: models/models.py:77
+msgid "Internal notes for administrators"
+msgstr "Notes internes pour les administrateurs"
+
+#: models/models.py:83
+msgid "Contact Message"
+msgstr "Message de contact"
+
+#: models/models.py:84
+msgid "Contact Messages"
+msgstr "Messages de contact"
+
+#: serializers.py:32
+msgid "Message must be at least 10 characters long"
+msgstr "Le message doit contenir au moins 10 caractères"
+
+#: serializers.py:42
+msgid "Name is required"
+msgstr "Le nom est requis"
+
+#: services/services.py:47 tests/test_views.py:185
+msgid "Geolocation service unavailable. Try again later."
+msgstr "Service de géolocalisation indisponible. Veuillez réessayer plus tard."
+
+#: services/services.py:78
+msgid "Geolocation service unavailable"
+msgstr "Service de géolocalisation indisponible"
+
+#: services/services.py:96
+#, python-brace-format
+msgid "Your verification code is: {code}"
+msgstr "Votre code de vérification est : {code}"
+
+#: services/services.py:103
+msgid "Failed to send verification code"
+msgstr "Échec de l'envoi du code de vérification"
+
+#: services/services.py:107
+msgid "Message sending service unavailable"
+msgstr "Service d'envoi de messages indisponible"
+
+#: services/services.py:128
+msgid "Bulk message sending failed"
+msgstr "Échec de l'envoi de messages groupés"
+
+#: services/services.py:219
+msgid "Invalid email address"
+msgstr "Adresse e-mail invalide"
+
+#: settings/base.py:132
+msgid "Arabic"
+msgstr "Arabe"
+
+#: settings/base.py:133
+msgid "English"
+msgstr "Anglais"
+
+#: settings/base.py:134
+msgid "French"
+msgstr "Français"
+
+#: templates/emails/footer.html:6
+#, python-format
+msgid "%(current_year)s © %(app_name)s. All rights reserved."
+msgstr "%(current_year)s © %(app_name)s. Tous droits réservés."
+
+#: utils.py:80 utils.py:158
+msgid "Select"
+msgstr "Sélectionner"
+
+#: utils.py:158
+msgid "Apple"
+msgstr "Apple"
+
+#: utils.py:158
+msgid "Default"
+msgstr "Défaut"
+
+#: utils.py:159
+msgid "Facebook"
+msgstr "Facebook"
+
+#: utils.py:159
+msgid "Google"
+msgstr "Google"
+
+#: utils.py:160
+msgid "Sms"
+msgstr "Sms"
+
+#: utils.py:160
+msgid "Yahoo"
+msgstr "Yahoo"
+
+#: utils.py:160
+msgid "Whatsapp"
+msgstr "Whatsapp"
+
+#: utils.py:160
+msgid "X"
+msgstr "X"
+
+#: views/views.py:65
+msgid "An unexpected error occurred"
+msgstr "Une erreur inattendue s'est produite"
+
+#: views/views.py:130
+msgid ""
+"Your message has been sent successfully. We will get back to you within 24 "
+"hours."
+msgstr ""
+"Votre message a été envoyé avec succès. Nous vous répondrons sous 24 heures."
+
+#: views/views.py:137
+msgid "Failed to create message"
+msgstr "Échec de la création du message"
+
+#: views/views.py:142
+msgid "Please correct the errors below."
+msgstr "Veuillez corriger les erreurs ci-dessous."
+
+#: views/views.py:149
+msgid "An error occurred while sending your message. Please try again later."
+msgstr ""
+"Une erreur s'est produite lors de l'envoi de votre message. Veuillez "
+"réessayer plus tard."
+
+#: views/views.py:208
+msgid "An error occurred while fetching messages."
+msgstr "Une erreur s'est produite lors de la récupération des messages."
+
+#: views/views.py:231 views/views.py:300
+msgid "Message not found"
+msgstr "Message introuvable"
+
+#: views/views.py:239
+msgid "You do not have permission to view this message"
+msgstr "Vous n'avez pas la permission de voir ce message"
+
+#: views/views.py:253
+msgid "An error occurred while fetching the message."
+msgstr "Une erreur s'est produite lors de la récupération du message."
+
+#: views/views.py:281
+msgid "Status is required"
+msgstr "Le statut est requis"
+
+#: views/views.py:289
+msgid "Invalid status. Must be one of: new, in_progress, resolved, closed"
+msgstr "Statut invalide. Doit être l'un des suivants : new, in_progress, resolved, closed"
+
+#: views/views.py:309
+msgid "Status updated successfully"
+msgstr "Statut mis à jour avec succès"
+
+#: views/views.py:317
+msgid "An error occurred while updating the message."
+msgstr "Une erreur s'est produite lors de la mise à jour du message."
+
+#: views/views.py:344
+msgid "An error occurred while fetching statistics."
+msgstr "Une erreur s'est produite lors de la récupération des statistiques."
+
+#: ws_consumers.py:138
+msgid "Connected to profile updates"
+msgstr "Connecté aux mises à jour du profil"
+
+#: ws_consumers.py:171
+msgid "Unknown message type"
+msgstr "Type de message inconnu"
+
+#: ws_consumers.py:173
+msgid "Invalid JSON format"
+msgstr "Format JSON invalide"
+
+#: ws_consumers.py:176
+msgid "Internal server error"
+msgstr "Erreur interne du serveur"
+
+#: ws_consumers.py:202
+msgid "Error processing profile update"
+msgstr "Erreur lors du traitement de la mise à jour du profil"
+
+#: ws_consumers.py:224
+msgid "Error processing profile password update"
+msgstr "Erreur lors du traitement de la mise à jour du mot de passe du profil"
+
+#: ws_consumers.py:245
+msgid "Error processing profile password reset"
+msgstr ""
+"Erreur lors du traitement de la réinitialisation du mot de passe du profil"
+
+#: ws_consumers.py:261
+msgid "Error processing notification"
+msgstr "Erreur lors du traitement de la notification"
+
+#~ msgid "Error creating contact message"
+#~ msgstr "Erreur lors de la création du message de contact"

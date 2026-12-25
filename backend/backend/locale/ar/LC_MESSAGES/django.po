@@ -1,0 +1,346 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-09 22:44+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Arabic <ar@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: admin.py:76
+#, python-format
+msgid "%(count)d message(s) marked as in progress."
+msgstr "%(count)d رسالة تم وضعها قيد المعالجة."
+
+#: admin.py:79
+msgid "Mark as in progress"
+msgstr "وضع كقيد المعالجة"
+
+#: admin.py:88
+#, python-format
+msgid "%(count)d message(s) marked as resolved."
+msgstr "%(count)d رسالة تم وضعها كمحلولة."
+
+#: admin.py:91
+msgid "Mark as resolved"
+msgstr "وضع كمحلولة"
+
+#: admin.py:100
+#, python-format
+msgid "%(count)d message(s) marked as closed."
+msgstr "%(count)d رسالة تم وضعها كمغلقة."
+
+#: admin.py:103
+msgid "Mark as closed"
+msgstr "وضع كمغلقة"
+
+#: models/models.py:12
+msgid "Technical Support"
+msgstr "الدعم الفني"
+
+#: models/models.py:13
+msgid "Billing & Account"
+msgstr "الفوترة والحساب"
+
+#: models/models.py:14
+msgid "Feature Request"
+msgstr "طلب ميزة"
+
+#: models/models.py:15
+msgid "Partnership"
+msgstr "شراكة"
+
+#: models/models.py:16
+msgid "Other"
+msgstr "أخرى"
+
+#: models/models.py:19
+msgid "New"
+msgstr "جديد"
+
+#: models/models.py:20
+msgid "In Progress"
+msgstr "قيد المعالجة"
+
+#: models/models.py:21
+msgid "Resolved"
+msgstr "محلول"
+
+#: models/models.py:22
+msgid "Closed"
+msgstr "مغلق"
+
+#: models/models.py:27
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+#: models/models.py:28
+msgid "The full name of the person contacting us"
+msgstr "الاسم الكامل للشخص الذي يتواصل معنا"
+
+#: models/models.py:31
+msgid "Email Address"
+msgstr "عنوان البريد الإلكتروني"
+
+#: models/models.py:32
+msgid "Email address for response"
+msgstr "عنوان البريد الإلكتروني للرد"
+
+#: models/models.py:37
+msgid "Subject"
+msgstr "الموضوع"
+
+#: models/models.py:38
+msgid "Category of the inquiry"
+msgstr "فئة الاستفسار"
+
+#: models/models.py:42
+msgid "Message"
+msgstr "الرسالة"
+
+#: models/models.py:43
+msgid "The detailed message from the user"
+msgstr "الرسالة التفصيلية من المستخدم"
+
+#: models/models.py:50
+msgid "Status"
+msgstr "الحالة"
+
+#: models/models.py:51
+msgid "Current status of the message"
+msgstr "الحالة الحالية للرسالة"
+
+#: models/models.py:56
+msgid "Created At"
+msgstr "تاريخ الإنشاء"
+
+#: models/models.py:57
+msgid "When the message was submitted"
+msgstr "وقت إرسال الرسالة"
+
+#: models/models.py:61
+msgid "Updated At"
+msgstr "تاريخ التحديث"
+
+#: models/models.py:62
+msgid "When the message was last updated"
+msgstr "وقت آخر تحديث للرسالة"
+
+#: models/models.py:70
+msgid "User"
+msgstr "المستخدم"
+
+#: models/models.py:71
+msgid "Associated user account if logged in"
+msgstr "حساب المستخدم المرتبط إذا كان مسجلاً الدخول"
+
+#: models/models.py:76
+msgid "Admin Notes"
+msgstr "ملاحظات المشرف"
+
+#: models/models.py:77
+msgid "Internal notes for administrators"
+msgstr "ملاحظات داخلية للمسؤولين"
+
+#: models/models.py:83
+msgid "Contact Message"
+msgstr "رسالة تواصل"
+
+#: models/models.py:84
+msgid "Contact Messages"
+msgstr "رسائل التواصل"
+
+#: serializers.py:32
+msgid "Message must be at least 10 characters long"
+msgstr "يجب أن تكون الرسالة 10 أحرف على الأقل"
+
+#: serializers.py:42
+msgid "Name is required"
+msgstr "الاسم مطلوب"
+
+#: services/services.py:47 tests/test_views.py:185
+msgid "Geolocation service unavailable. Try again later."
+msgstr "خدمة تحديد الموقع غير متوفرة. حاول مرة أخرى لاحقًا."
+
+#: services/services.py:78
+msgid "Geolocation service unavailable"
+msgstr "خدمة تحديد الموقع غير متوفرة"
+
+#: services/services.py:96
+#, python-brace-format
+msgid "Your verification code is: {code}"
+msgstr "رمز التحقق الخاص بك هو: {code}"
+
+#: services/services.py:103
+msgid "Failed to send verification code"
+msgstr "فشل في إرسال رمز التحقق"
+
+#: services/services.py:107
+msgid "Message sending service unavailable"
+msgstr "خدمة إرسال الرسائل غير متوفرة"
+
+#: services/services.py:128
+msgid "Bulk message sending failed"
+msgstr "فشل إرسال الرسائل الجماعية"
+
+#: services/services.py:219
+msgid "Invalid email address"
+msgstr "عنوان البريد الإلكتروني غير صالح"
+
+#: settings/base.py:132
+msgid "Arabic"
+msgstr "العربية"
+
+#: settings/base.py:133
+msgid "English"
+msgstr "الإنجليزية"
+
+#: settings/base.py:134
+msgid "French"
+msgstr "الفرنسية"
+
+#: templates/emails/footer.html:6
+#, python-format
+msgid "%(current_year)s © %(app_name)s. All rights reserved."
+msgstr "%(current_year)s © %(app_name)s. جميع الحقوق محفوظة."
+
+#: utils.py:80 utils.py:158
+msgid "Select"
+msgstr "اختر"
+
+#: utils.py:158
+msgid "Apple"
+msgstr "Apple"
+
+#: utils.py:158
+msgid "Default"
+msgstr "افتراضي"
+
+#: utils.py:159
+msgid "Facebook"
+msgstr "Facebook"
+
+#: utils.py:159
+msgid "Google"
+msgstr "Google"
+
+#: utils.py:160
+msgid "Sms"
+msgstr "رسالة نصية"
+
+#: utils.py:160
+msgid "Yahoo"
+msgstr "Yahoo"
+
+#: utils.py:160
+msgid "Whatsapp"
+msgstr "Whatsapp"
+
+#: utils.py:160
+msgid "X"
+msgstr "X"
+
+#: views/views.py:65
+msgid "An unexpected error occurred"
+msgstr "حدث خطأ غير متوقع"
+
+#: views/views.py:130
+msgid ""
+"Your message has been sent successfully. We will get back to you within 24 "
+"hours."
+msgstr "تم إرسال رسالتك بنجاح. سنرد عليك خلال 24 ساعة."
+
+#: views/views.py:137
+msgid "Failed to create message"
+msgstr "فشل في إنشاء الرسالة"
+
+#: views/views.py:142
+msgid "Please correct the errors below."
+msgstr "يرجى تصحيح الأخطاء أدناه."
+
+#: views/views.py:149
+msgid "An error occurred while sending your message. Please try again later."
+msgstr "حدث خطأ أثناء إرسال رسالتك. يرجى المحاولة مرة أخرى لاحقًا."
+
+#: views/views.py:208
+msgid "An error occurred while fetching messages."
+msgstr "حدث خطأ أثناء جلب الرسائل."
+
+#: views/views.py:231 views/views.py:300
+msgid "Message not found"
+msgstr "الرسالة غير موجودة"
+
+#: views/views.py:239
+msgid "You do not have permission to view this message"
+msgstr "ليس لديك إذن لعرض هذه الرسالة"
+
+#: views/views.py:253
+msgid "An error occurred while fetching the message."
+msgstr "حدث خطأ أثناء جلب الرسالة."
+
+#: views/views.py:281
+msgid "Status is required"
+msgstr "الحالة مطلوبة"
+
+#: views/views.py:289
+msgid "Invalid status. Must be one of: new, in_progress, resolved, closed"
+msgstr "حالة غير صالحة. يجب أن تكون إحدى: new, in_progress, resolved, closed"
+
+#: views/views.py:309
+msgid "Status updated successfully"
+msgstr "تم تحديث الحالة بنجاح"
+
+#: views/views.py:317
+msgid "An error occurred while updating the message."
+msgstr "حدث خطأ أثناء تحديث الرسالة."
+
+#: views/views.py:344
+msgid "An error occurred while fetching statistics."
+msgstr "حدث خطأ أثناء جلب الإحصائيات."
+
+#: ws_consumers.py:138
+msgid "Connected to profile updates"
+msgstr "متصل بتحديثات الملف الشخصي"
+
+#: ws_consumers.py:171
+msgid "Unknown message type"
+msgstr "نوع الرسالة غير معروف"
+
+#: ws_consumers.py:173
+msgid "Invalid JSON format"
+msgstr "تنسيق JSON غير صالح"
+
+#: ws_consumers.py:176
+msgid "Internal server error"
+msgstr "خطأ في الخادم الداخلي"
+
+#: ws_consumers.py:202
+msgid "Error processing profile update"
+msgstr "خطأ أثناء معالجة تحديث الملف الشخصي"
+
+#: ws_consumers.py:224
+msgid "Error processing profile password update"
+msgstr "خطأ أثناء معالجة تحديث كلمة مرور الملف الشخصي"
+
+#: ws_consumers.py:245
+msgid "Error processing profile password reset"
+msgstr "خطأ أثناء معالجة إعادة تعيين كلمة مرور الملف الشخصي"
+
+#: ws_consumers.py:261
+msgid "Error processing notification"
+msgstr "خطأ أثناء معالجة الإشعار"
+
+#~ msgid "Error creating contact message"
+#~ msgstr "خطأ أثناء إنشاء رسالة الاتصال"
