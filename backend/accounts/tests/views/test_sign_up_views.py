@@ -84,7 +84,7 @@ class SignUpThirdPartyViewTest(TestCase):
             'user_image_url': 'http://example.com/image.jpg',
         }
 
-    @patch('accounts.views.id_token.verify_oauth2_token')
+    @patch('accounts.services.social_auth_service.id_token.verify_oauth2_token')
     def test_signup_third_party_success(self, mock_verify):
         """Test successful third-party signup with Google OAuth."""
         db_alias = get_db_alias()
@@ -113,7 +113,7 @@ class SignUpThirdPartyViewTest(TestCase):
         self.assertIn('Email, Id token and Third party type are required',
                       response.json()['message'])
 
-    @patch('accounts.views.id_token.verify_oauth2_token')
+    @patch('accounts.services.social_auth_service.id_token.verify_oauth2_token')
     def test_signup_third_party_invalid_token(self, mock_verify):
         """Test third-party signup fails if token is invalid or email mismatch."""
         mock_verify.return_value = {'email': 'other@example.com', 'email_verified': False}
@@ -125,7 +125,7 @@ class SignUpThirdPartyViewTest(TestCase):
             'Please check your information or try a different sign-up method.',
             response.json()['message'])
 
-    @patch('accounts.views.id_token.verify_oauth2_token')
+    @patch('accounts.services.social_auth_service.id_token.verify_oauth2_token')
     def test_signup_third_party_existing_user(self, mock_verify):
         """Test third-party signup delegates to sign-in if user exists."""
         db_alias = get_db_alias()
@@ -139,7 +139,7 @@ class SignUpThirdPartyViewTest(TestCase):
         self.assertIn('access_token', response.json())
         self.assertIn('user', response.json())
 
-    @patch('accounts.views.id_token.verify_oauth2_token')
+    @patch('accounts.services.social_auth_service.id_token.verify_oauth2_token')
     def test_signup_third_party_creates_and_logs_in_new_user(self, mock_verify):
         """Test that a new user is created and logged in if not existing in the app."""
         db_alias = get_db_alias()

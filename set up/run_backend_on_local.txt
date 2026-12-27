@@ -59,6 +59,9 @@ Modifier `backend/.env` (ne pas le commiter) et adapter au minimum :
 - `DJANGO_SECRET_KEY` avec une valeur propre au poste, même si le défaut de
 	développement permet de démarrer ;
 - `GOOGLE_SIGN_IN_WEB_CLIENT_ID` seulement si la connexion Google est testée.
+- `FACEBOOK_APP_ID` et `FACEBOOK_APP_SECRET` pour valider les jetons Facebook.
+- `APPLE_SIGN_IN_CLIENT_IDS` pour Apple; liste d’identifiants d’application/service
+	autorisés, séparés par des virgules (Bundle ID iOS et/ou Service ID web).
 
 Les champs SMTP et WhatsApp peuvent rester vides en local. Les e-mails de
 développement utilisent la console Django. Firebase n’est pas requis pour démarrer

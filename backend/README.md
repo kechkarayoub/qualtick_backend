@@ -14,6 +14,16 @@ Ce dossier contient l'application backend exécutable. C'est la racine Django : 
 
 Pour lancer le serveur localement sous Windows, suivez le [guide étape par étape](../set%20up/run_backend_on_local.txt). Pour les autres notes de configuration, consultez le [guide de configuration](../set%20up/README.md). Les valeurs sensibles doivent être fournies par l'environnement et ne doivent pas être commitées.
 
+## Authentification sociale
+
+Le backend valide les jetons Google, Facebook et Apple côté serveur avant d’utiliser
+l’adresse e-mail comme identité du compte. Configurer `GOOGLE_SIGN_IN_WEB_CLIENT_ID`,
+`FACEBOOK_APP_ID`/`FACEBOOK_APP_SECRET` et `APPLE_SIGN_IN_CLIENT_IDS` dans
+l’environnement. Facebook envoie un access token sous `access_token`; Google et Apple
+utilisent `id_token`. Pour Apple, les audiences autorisées sont séparées par des
+virgules. Voir le [guide des variables d’environnement](../set%20up/valeurs.env.txt)
+pour les détails de configuration.
+
 ## Documentation du dépôt
 
 - [Vue d'ensemble du dépôt](../README.md)

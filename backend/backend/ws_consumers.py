@@ -6,6 +6,7 @@ WebSocket consumers for real-time functionality.
 import json
 import logging
 import time
+from urllib.parse import parse_qs
 
 from channels.generic.websocket import AsyncWebsocketConsumer
 from channels.exceptions import StopConsumer
@@ -56,6 +57,8 @@ class ProfileConsumer(BaseConsumer):
         self.user = self.scope.get('user')
         self.user_id = self.scope['url_route']['kwargs']['user_id']
         self.auth_error = self.scope.get('auth_error')
+        query_string = self.scope.get('query_string', b'').decode('utf-8')
+        self.device_id = parse_qs(query_string).get('deviceId', [None])[0]
         # Always accept the connection first, then handle auth errors
         await self.accept()
         # Check authentication errors first
@@ -186,9 +189,8 @@ class ProfileConsumer(BaseConsumer):
         try:
             # Check if this update should be sent to this specific client
             device_id = event.get('device_id')
-            # if device_id and hasattr(self, 'device_id') and self.device_id == device_id:
-            #     # Skip sending to the device that initiated the update
-            #     return
+            if device_id and self.device_id and self.device_id == device_id:
+                return
             logger.info(f"Sending profile update to client for user {self.user_id}")
             await self.send(text_data=json.dumps({
                 "type": "profile_update",
@@ -210,9 +212,8 @@ class ProfileConsumer(BaseConsumer):
         try:
             # Check if this update should be sent to this specific client
             device_id = event.get('device_id')
-            # if device_id and hasattr(self, 'device_id') and self.device_id == device_id:
-            #     # Skip sending to the device that initiated the update
-            #     return
+            if device_id and self.device_id and self.device_id == device_id:
+                return
             await self.send(text_data=json.dumps({
                 "type": "profile_password_update",
                 "action": "password_changed",
@@ -234,6 +235,8 @@ class ProfileConsumer(BaseConsumer):
         try:
             # Check if this update should be sent to this specific client
             device_id = event.get('device_id')
+            if device_id and self.device_id and self.device_id == device_id:
+                return
             await self.send(text_data=json.dumps({
                 "type": "profile_password_reset",
                 "action": "logout_required",

@@ -118,7 +118,7 @@ class ThirdPartyAuthTestCase(TestCase):
         self.assertFalse(response.data['success'])
         self.assertIn('Invalid credentials', response.data['message'])
 
-    @patch("google.oauth2.id_token.verify_oauth2_token")
+    @patch("accounts.services.social_auth_service.id_token.verify_oauth2_token")
     def test_sign_in_failed_invalid_credentials(self, mock_verify_id_token):
         """Test sign in failed due to invalid credentials"""
         mock_verify_id_token.return_value = None  # Simulate invalid token
@@ -164,7 +164,7 @@ class ThirdPartyAuthTestCase(TestCase):
             'selected_language': 'en'
         }
         # Mock successful token verification to get past token validation
-        with patch('accounts.views.id_token.verify_oauth2_token') as mock_verify:
+        with patch('accounts.services.social_auth_service.id_token.verify_oauth2_token') as mock_verify:
             mock_verify.return_value = {
                 'email': 'google@example.com',
                 'email_verified': True
@@ -175,7 +175,7 @@ class ThirdPartyAuthTestCase(TestCase):
         self.assertFalse(response.data['success'])
         self.assertIn('deleted', response.data['message'].lower())
 
-    @patch("google.oauth2.id_token.verify_oauth2_token")
+    @patch("accounts.services.social_auth_service.id_token.verify_oauth2_token")
     def test_sign_in_failed_deleted_account(self, mock_verify_id_token):
         """Test sign in failed due to deleted account"""
         db_alias = get_db_alias()
@@ -218,7 +218,7 @@ class ThirdPartyAuthTestCase(TestCase):
             'selected_language': 'en'
         }
         # Mock successful token verification to get past token validation
-        with patch('accounts.views.id_token.verify_oauth2_token') as mock_verify:
+        with patch('accounts.services.social_auth_service.id_token.verify_oauth2_token') as mock_verify:
             mock_verify.return_value = {
                 'email': 'google@example.com',
                 'email_verified': True
@@ -229,7 +229,7 @@ class ThirdPartyAuthTestCase(TestCase):
         self.assertFalse(response.data['success'])
         self.assertIn('inactive', response.data['message'].lower())
 
-    @patch("google.oauth2.id_token.verify_oauth2_token")
+    @patch("accounts.services.social_auth_service.id_token.verify_oauth2_token")
     def test_sign_in_failed_inactive_account(self, mock_verify_id_token):
         """Test sign in failed due to inactive account"""
         db_alias = get_db_alias()
@@ -303,7 +303,7 @@ class ThirdPartyAuthTestCase(TestCase):
         }
 
         # Mock successful token verification by patching the view logic
-        with patch('accounts.views.id_token.verify_oauth2_token') as mock_verify:
+        with patch('accounts.services.social_auth_service.id_token.verify_oauth2_token') as mock_verify:
             mock_verify.return_value = {
                 'email': 'emailtest@example.com',
                 'email_verified': True
@@ -338,7 +338,7 @@ class ThirdPartyAuthTestCase(TestCase):
         }
 
         # Mock successful token verification
-        with patch('accounts.views.id_token.verify_oauth2_token') as mock_verify:
+        with patch('accounts.services.social_auth_service.id_token.verify_oauth2_token') as mock_verify:
             mock_verify.return_value = {
                 'email': 'google@example.com',
                 'email_verified': True
@@ -351,7 +351,7 @@ class ThirdPartyAuthTestCase(TestCase):
             self.assertIn('refresh_token', response.data)
             self.assertIn('user', response.data)
 
-    @patch("google.oauth2.id_token.verify_oauth2_token")
+    @patch("accounts.services.social_auth_service.id_token.verify_oauth2_token")
     def test_sign_in_success(self, mock_verify_id_token):
         """Test sign in success"""
         mock_verify_id_token.return_value = {
@@ -376,7 +376,7 @@ class ThirdPartyAuthTestCase(TestCase):
         self.assertTrue("access_token" in data)
         self.assertTrue("refresh_token" in data)
 
-    @patch("google.oauth2.id_token.verify_oauth2_token")
+    @patch("accounts.services.social_auth_service.id_token.verify_oauth2_token")
     def test_sign_in_success_with_user_param(self, mock_verify_id_token):
         """Test sign in success with user param"""
         mock_verify_id_token.return_value = None

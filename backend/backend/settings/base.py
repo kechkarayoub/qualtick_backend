@@ -148,6 +148,9 @@ FRONTEND_ENDPOINT = get_secret("FRONTEND_ENDPOINT", "")
 
 # Google OAuth settings
 GOOGLE_SIGN_IN_WEB_CLIENT_ID = get_secret("GOOGLE_SIGN_IN_WEB_CLIENT_ID", "")
+FACEBOOK_APP_ID = get_secret("FACEBOOK_APP_ID", "")
+FACEBOOK_APP_SECRET = get_secret("FACEBOOK_APP_SECRET", "")
+APPLE_SIGN_IN_CLIENT_IDS = get_secret("APPLE_SIGN_IN_CLIENT_IDS", "")
 
 # Static files (CSS, JavaScript, Images)
 STATIC_URL = '/static/'

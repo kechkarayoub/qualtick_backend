@@ -8,7 +8,8 @@ Qualitick Backend is the Django backend for the Qualitick application. It provid
 
 - User registration and login with JWT access/refresh tokens, refresh rotation, logout, and session revocation.
 - User profiles, profile images, language, theme, timezone, account status, permissions, and device registrations.
-- Email and phone-number verification, password reset, and optional Google OAuth sign-in.
+- Email and phone-number verification, password reset, and optional Google, Facebook,
+  and Apple sign-in (provider tokens are verified server-side).
 - Permission and role management, contact messages, and audit logging.
 - Real-time notifications and profile/session updates using Django Channels and WebSockets.
 - Firebase integrations, including Firebase Authentication and Firebase Cloud Messaging push notifications.

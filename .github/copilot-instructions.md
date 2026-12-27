@@ -8,6 +8,7 @@
 - Never introduce changes unrelated to the requested task.
 - Explain important architectural decisions.
 - Always read ../**/copilot.md, and the relevant app-specific ../copilot.md before making changes.
+- For each new text, string, or label, ensure it is translatable.
 
 ## Python
 - Follow PEP 8.

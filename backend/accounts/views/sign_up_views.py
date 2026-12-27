@@ -5,9 +5,6 @@ import logging
 from django.conf import settings
 from django.utils.translation import activate
 from django.utils.translation import gettext_lazy as _
-from google.auth.transport import requests
-from google.oauth2 import id_token
-
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -16,6 +13,10 @@ import firebase_config  # pylint: disable=unused-import
 
 
 from accounts.services import UserService, EmailVerificationService
+from accounts.services.social_auth_service import (
+    SocialAuthVerificationError,
+    verify_social_identity,
+)
 from accounts.models import User
 from accounts.repositories import UserRepository
 from accounts.serializers import UserSerializer
@@ -111,8 +112,9 @@ class SignUpThirdPartyView(APIView):
         email = request.data.get("email")
         first_name = request.data.get("first_name")
         last_name = request.data.get("last_name")
-        token_value = request.data.get("id_token")
         type_third_party = request.data.get("type_third_party")
+        token_value = request.data.get("access_token") if type_third_party == "facebook" \
+            else request.data.get("id_token")
         user_image_url = request.data.get("user_image_url") or ""
         activate(current_language)
         # Validate required fields
@@ -122,39 +124,14 @@ class SignUpThirdPartyView(APIView):
                  "success": False},
                 status=status.HTTP_400_BAD_REQUEST
             )
-        email_verified = False
-        # Google OAuth token validation
-        if type_third_party == "google":
-            try:
-                request_adapter = requests.Request()
-                google_client_id = getattr(
-                    settings, 'GOOGLE_SIGN_IN_WEB_CLIENT_ID', None)
-                idinfo = id_token.verify_oauth2_token(token_value, request_adapter,
-                                                      google_client_id)
-                verified_email = idinfo.get('email')
-                email_verified = idinfo.get('email_verified', False)
-                if verified_email == email and email_verified:
-                    email = verified_email
-                    logger.info(
-                        "Successfully verified Google OAuth token for email: %s",
-                        email)
-                else:
-                    logger.warning(
-                        "Email mismatch or not verified: provided=%s, token=%s, "
-                        "verified=%s", email, verified_email, email_verified)
-                    email = None
-            except Exception as google_error:
-                logger.error(
-                    "Google OAuth token verification failed: %s",
-                    str(google_error))
-                email = None
-        else:
-            # Placeholder for other providers
+        try:
+            email = verify_social_identity(type_third_party, token_value, email)
+        except SocialAuthVerificationError as verification_error:
             logger.warning(
-                "Third-party provider '%s' not implemented yet",
-                type_third_party)
-            email = None
-        if not email_verified:
+                "Third-party sign-up verification failed for %s (%s)",
+                type_third_party,
+                type(verification_error).__name__,
+            )
             return Response({
                 "message": _("Unable to verify your account with the provided "
                     "third-party credentials. Please check your information or try a "

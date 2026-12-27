@@ -2,13 +2,9 @@
 """Accounts related views"""
 import logging
 
-from django.conf import settings
 from django.contrib.auth import authenticate
 from django.utils.translation import activate
 from django.utils.translation import gettext_lazy as _
-from google.auth.transport import requests
-from google.oauth2 import id_token
-
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -18,6 +14,10 @@ import firebase_config  # pylint: disable=unused-import
 
 from accounts.models import User
 from accounts.repositories import UserRepository
+from accounts.services.social_auth_service import (
+    SocialAuthVerificationError,
+    verify_social_identity,
+)
 from accounts.tokens import RefreshToken
 from backend.utils import get_db_alias
 from backend.models import AuditLog
@@ -169,8 +169,9 @@ class SignInThirdPartyView(APIView):
         db_alias = get_db_alias(request=request)
         email = request.data.get("email")
         current_language = request.data.get("selected_language") or 'fr'
-        token_value = request.data.get("id_token")
         type_third_party = request.data.get("type_third_party")
+        token_value = request.data.get("access_token") if type_third_party == "facebook" \
+            else request.data.get("id_token")
         _from_platform = request.data.get("from_platform") or 'web'
         activate(current_language)
         if user is None:
@@ -181,46 +182,13 @@ class SignInThirdPartyView(APIView):
                     status=status.HTTP_400_BAD_REQUEST
                 )
             try:
-                # For Google OAuth, validate the token using Google OAuth verification
-                if type_third_party == "google":
-                    try:
-                        # The token you receive is a Google OAuth ID token,
-                        # not a Firebase token
-                        # Use Google OAuth verification instead of Firebase
-                        request_adapter = requests.Request()
-                        # Your Google OAuth client ID (the audience in the token)
-                        google_client_id = getattr(
-                            settings, 'GOOGLE_SIGN_IN_WEB_CLIENT_ID', None)
-                        # Verify the Google OAuth ID token
-                        idinfo = id_token.verify_oauth2_token(
-                            token_value, request_adapter, google_client_id)
-                        # Check if the token is valid and email matches
-                        verified_email = idinfo.get('email')
-                        email_verified = idinfo.get('email_verified', False)
-                        if verified_email == email and email_verified:
-                            email = verified_email
-                            logger.info(
-                                "Successfully verified Google OAuth token for email: %s",
-                                email)
-                        else:
-                            logger.warning(
-                                "Email mismatch or not verified: provided=%s, "
-                                "token=%s, verified=%s", email, verified_email, 
-                                email_verified)
-                            email = None
-                    except Exception as google_error:
-                        logger.error(
-                            "Google OAuth token verification failed: %s", 
-                            str(google_error))
-                        email = None
-                else:
-                    # For other third-party providers, implement similar verification
-                    logger.warning(
-                        "Third-party provider '%s' not implemented yet", 
-                        type_third_party)
-                    email = None
-            except Exception as e:
-                logger.error("Unexpected error during token verification: %s", str(e))
+                email = verify_social_identity(type_third_party, token_value, email)
+            except SocialAuthVerificationError as verification_error:
+                logger.warning(
+                    "Third-party sign-in verification failed for %s (%s)",
+                    type_third_party,
+                    type(verification_error).__name__,
+                )
                 email = None
             user = UserRepository.filter(email=email, db_alias=db_alias).first()
         if user is not None:

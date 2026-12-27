@@ -157,6 +157,60 @@ class ProfileConsumerTest(TransactionTestCase):
             await communicator.disconnect()
         asyncio.get_event_loop().run_until_complete(async_test())
 
+    def test_profile_update_excludes_source_device_and_preserves_client_contract(self):
+        """Source devices are excluded; other clients receive action/device_id."""
+        async def async_test():
+            user_id = str(self.user.id)
+            refresh = await database_sync_to_async(RefreshToken.for_user)(self.user)
+            token = str(refresh.access_token)
+            source = WebsocketCommunicator(
+                application,
+                f"/ws/profile/{user_id}/?token={token}&deviceId=source-device",
+            )
+            other_device = WebsocketCommunicator(
+                application,
+                f"/ws/profile/{user_id}/?token={token}&deviceId=other-device",
+            )
+            source.scope['user'] = self.user
+            other_device.scope['user'] = self.user
+            source_connected, _ = await source.connect()
+            other_connected, _ = await other_device.connect()
+            self.assertTrue(source_connected)
+            self.assertTrue(other_connected)
+            await source.receive_from()
+            await other_device.receive_from()
+
+            await notify_profile_update_async(
+                user_id,
+                {"id": user_id, "first_name": "Updated"},
+                device_id="source-device",
+            )
+
+            self.assertTrue(await source.receive_nothing(timeout=0.1))
+            response = json.loads(await other_device.receive_from())
+            self.assertEqual(response["type"], "profile_update")
+            self.assertEqual(response["action"], "profile_updated")
+            self.assertEqual(response["device_id"], "source-device")
+            self.assertEqual(response["data"]["first_name"], "Updated")
+
+            await notify_profile_password_update_async(user_id, device_id="source-device")
+            self.assertTrue(await source.receive_nothing(timeout=0.1))
+            response = json.loads(await other_device.receive_from())
+            self.assertEqual(response["type"], "profile_password_update")
+            self.assertEqual(response["action"], "password_changed")
+            self.assertEqual(response["device_id"], "source-device")
+
+            await notify_profile_password_reset_async(user_id, device_id="source-device")
+            self.assertTrue(await source.receive_nothing(timeout=0.1))
+            response = json.loads(await other_device.receive_from())
+            self.assertEqual(response["type"], "profile_password_reset")
+            self.assertEqual(response["action"], "logout_required")
+            self.assertEqual(response["device_id"], "source-device")
+            await source.disconnect()
+            await other_device.disconnect()
+
+        asyncio.get_event_loop().run_until_complete(async_test())
+
     def test_notify_profile_password_update_integration(self):
         """Test profile password update notification integration."""
         async def async_test():
@@ -175,6 +229,7 @@ class ProfileConsumerTest(TransactionTestCase):
             response = await communicator.receive_from()
             data = json.loads(response)
             self.assertEqual(data["type"], "profile_password_update")
+            self.assertEqual(data["action"], "password_changed")
             self.assertTrue(data["password_updated"])
             await communicator.disconnect()
         asyncio.get_event_loop().run_until_complete(async_test())
