@@ -8,9 +8,11 @@ from django.utils.http import urlsafe_base64_encode
 from django.utils.timezone import now
 from rest_framework import status
 from rest_framework.test import APIClient
+from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken, OutstandingToken
 
 from accounts.models import User
 from accounts.repositories import UserRepository
+from accounts.tokens import RefreshToken
 from accounts.utils import send_password_reset_email
 from backend.utils import get_db_alias
 
@@ -140,10 +142,14 @@ class PasswordResetViewsTestCase(TestCase):
         self.user.refresh_from_db(using=db_alias)
         self.assertEqual(self.user.current_language, 'en')
 
-    def test_reset_password_success(self):
+    @patch('accounts.views.password_views.notify_profile_password_reset')
+    def test_reset_password_success(self, notify_password_reset):
         """Test successful password reset with valid token."""
         # Generate a valid token first
         db_alias = get_db_alias()
+        refresh = RefreshToken.for_user(self.user)
+        outstanding_token = OutstandingToken.objects.using(db_alias or None).get(
+            jti=refresh['jti'])
         _status_code, (uid, token) = send_password_reset_email(
             self.user, do_not_mock_api=False)
 
@@ -162,6 +168,9 @@ class PasswordResetViewsTestCase(TestCase):
         # Verify password was actually changed
         self.user.refresh_from_db(using=db_alias or None)
         self.assertTrue(self.user.check_password('newpassword123'))
+        self.assertTrue(BlacklistedToken.objects.using(db_alias or None).filter(
+            token=outstanding_token).exists())
+        notify_password_reset.assert_called_once_with(self.user.id, device_id=None)
 
     def test_reset_password_invalid_uid(self):
         """Test password reset with invalid UID."""

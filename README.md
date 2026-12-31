@@ -27,6 +27,7 @@ Qualitick Backend est une API Django REST qui prend en charge l’application Qu
 - la connexion via Google et les flux de réinitialisation de mot de passe ;
 - les permissions et rôles, les journaux d’audit et les messages de contact ;
 - les notifications temps réel via Django Channels/WebSockets ;
+- la diffusion des modifications de profil et de paramètres vers les autres appareils connectés; les changements/réinitialisations de mot de passe révoquent les jetons existants et notifient les sessions pour leur déconnexion ;
 - les notifications push Firebase Cloud Messaging sur plusieurs appareils ;
 - l’internationalisation en français, anglais et arabe.
 

@@ -186,6 +186,8 @@ class UpdateProfileView(APIView):
                 user.id, user_data,
                 password_updated=access_token is not None,
                 device_id=device_id)
+            if access_token is not None:
+                notify_profile_password_update(user.id, device_id=device_id)
             AuditLogService.log(
                 action=AuditLog.ACTION_PROFILE_UPDATE,
                 outcome=AuditLog.OUTCOME_SUCCESS,

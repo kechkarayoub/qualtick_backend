@@ -88,7 +88,8 @@ class UpdateProfileViewTest(TestCase):
             request, username=self.user.username, password=new_password)
         self.assertIsNotNone(authenticated_user)
 
-    def test_update_profile_with_password(self):
+    @patch('accounts.views.profile_views.notify_profile_password_update')
+    def test_update_profile_with_password(self, notify_password_update):
         """Test updating profile with password change"""
         db_alias = get_db_alias()
         new_password = 'Zebra!River7-Copper2026'
@@ -121,6 +122,7 @@ class UpdateProfileViewTest(TestCase):
         self.assertEqual(self.user.last_name, 'Doe')
         self.assertEqual(self.user.user_initials_bg_color, '#00FFFF')
         self.assertEqual(self.user.user_cin, data.get('user_cin'))
+        notify_password_update.assert_called_once_with(self.user.id, device_id=None)
         # inside your test method
         factory = APIRequestFactory()
         # fake request just to satisfy the `authenticate` function
