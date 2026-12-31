@@ -140,7 +140,7 @@ class UpdateProfileView(APIView):
             user.last_name = data.get('last_name')
             user.user_address = data.get('user_address')
             user.user_birthday = data.get('user_birthday')
-            user.user_cin = data.get('user_cin')
+            user.user_cin = user_cin
             user.user_country = data.get('user_country')
             user.user_gender = data.get('user_gender')
             user.user_image_url = user_image_url
